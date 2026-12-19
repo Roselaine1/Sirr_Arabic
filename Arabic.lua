@@ -235,5 +235,6 @@ Sirr.RegisterLanguage({
         sample = "السَّلَامُ عَلَيْكُمْ",
         twin = "Written:",
         twinAsk = "That's how people say it. Which is the formal, written way?",
+        introBy = "Zahra slides a note across the table:",
     },
 })
