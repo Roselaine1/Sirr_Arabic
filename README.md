@@ -53,11 +53,16 @@ symbol. The game only has to draw it. `tools/build_data.py` does this, from `too
 
 ## Install and update (GitHub Desktop)
 
-Clone this repository with GitHub Desktop straight into
-`World of Warcraft\_forever_\Interface\AddOns\Sirr_Arabic` (the repository *is* the addon folder),
-and Sirr next to it in `AddOns\Sirr`.
-To update: **Fetch origin**, then **Pull origin**, then restart the game (or `/reload` if only
-`.lua` files changed).
+1. In GitHub Desktop, clone [Sirr](https://github.com/Roselaine1/Sirr) straight into
+   `World of Warcraft\_forever_\Interface\AddOns\Sirr`.
+2. Clone this repository straight into `AddOns\Sirr_Arabic` (the repository *is* the addon folder).
+3. Restart the game. New files need a full restart, not just `/reload`.
+
+Your old progress moves over by itself: it appears under Arabic and nothing is lost. Everything
+is reachable with buttons (the minimap button, the book's tabs, Settings).
+
+To update: **Fetch origin**, then **Pull origin** (in each repository), then restart the game (or
+`/reload` if only `.lua` files changed).
 
 ## Changing the course
 
