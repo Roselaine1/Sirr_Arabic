@@ -118,6 +118,7 @@ function A.TracePage(page, c, f)
     pad.ghost = U.TText(ghostFrame, math.floor((pad:GetHeight() / 2.4 - 8) / 1.76), { U.INK[1], U.INK[2], U.INK[3], 0.28 }, "CENTER")
     pad.ghost:SetPoint("CENTER", 0, 0)
     pad.ghost:SetText(L.forms[form])
+    pad.ghost.underlay = true      -- (a faint guide under the ink and on the baseline, on purpose)
     pad.ghost:SetShown(Sirr.S().guide ~= false)
     strokes = {}
     pool = { lines = {}, dots = {} }
