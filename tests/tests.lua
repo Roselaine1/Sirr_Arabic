@@ -15,6 +15,7 @@ local function Texts() return table.concat(M.Texts(SirrBook), "\n") end
 local AR, A, DATA = ns.LANG.ar, ar.Arabic, ar.DATA
 ok(ns.LANG.ar and ns.LANG.ar.name == "Arabic" and #ns.LANG.ar.lessons == 33, "the Arabic module registers its 33 contracts")
 ok(ns.Langs[1] == AR and #ns.Langs == 1 and #ns.Failed == 0, "it is the only language, and nothing was refused")
+ok(CORE_READY_FIRST, "the core had loaded (ADDON_LOADED, the minimap button made) before the module registered, as in the game")
 
 -- === the module's own parts =================================================================
 ok(type(DATA) == "table" and DATA.units and DATA.letters and DATA.lessons and DATA.alone and DATA.extra and DATA.uiAr,
@@ -88,7 +89,11 @@ SirrDB.set.mute = false
 
 -- === the book ============================================================================
 SirrMinimapButton:Click("LeftButton")
-ok(SirrBook and SirrBook:IsShown() and ns.Book.Current() == "contracts", "the minimap button opens the book at the contracts")
+ok(SirrBook and SirrBook:IsShown() and ns.Book.Current() == "home", "the minimap button opens the book at Home")
+ok(M.Button(SirrBook, "Arabic") and M.Button(SirrBook, "Go") and Texts():find("Quick round", 1, true), "Home: the header's switch shows Arabic, and a quick round is ready")
+local firstNew = ('%d new phrases from "%s"'):format(math.min(8, #AR.lessons[1].items), AR.lessons[1].t)
+ok(Texts():find(firstNew, 1, true), "the round's new phrases come from the first contract (" .. firstNew .. ")")
+ns.Book.Show("contracts")
 ok(M.fontsSet[ns.TextFont()] and M.fontsSet[AR.font], "the book writes with the addon's own font")
 local texts = table.concat(M.Texts(SirrBook), "\n")
 ok(texts:find("Contract 1 of 33", 1, true) and texts:find("Hello, how are you?", 1, true), "the next contract is the first one: speaking")
@@ -227,15 +232,40 @@ local n = 0
 while ns.Practice.Current() and n < 40 do answerRight(); ns.Practice.Next(); n = n + 1 end
 ok(ns.P().done.e1, "the speaking contract is fulfilled")
 
--- === today's session ===========================================================================
+-- === a quick round on Arabic data ==========================================================
+-- the next day: the due cards first (oldest first), then new phrases of the next contract,
+-- taught as say-it-aloud; each answer counts as it's given
 M.now = M.now + 86400 + 60
-ns.Book.Show("contracts")
-local today = M.Button(SirrBook, "Today's session")
-ok(today, "with cards due, the contracts page offers today's session")
-today:Click()
+local due = #ns.Due()
+local q = ns.QuickRound()
+local inDeck = 0
+for _, id in ipairs(q) do if ns.P().srs[id] then inDeck = inDeck + 1 end end
+ok(#q == 8 and inDeck == math.min(8, due) and due > 0, "a quick round: " .. inDeck .. " due cards first, then new ones (" .. #q .. ")")
+ns.Book.Show("home")
+ok(Texts():find("8 cards · about 2 minutes", 1, true), "Home: 8 cards · about 2 minutes")
+local deckBefore, xpBefore = ns.DeckSize(), ns.P().xp
+M.Button(SirrBook, "Go"):Click()
 n = 0
-while ns.Practice.Current() and n < 40 do answerRight(); ns.Practice.Next(); n = n + 1 end
-ok(n > 0 and n <= ns.TODAY_REVIEWS and M.Button(SirrBook, "Next: " .. ns.NextLesson().t), "reviews first (" .. n .. "), then on to the new contract")
+while ns.Practice.Current() and n < 20 do
+    answerRight(); ns.Practice.Next(); n = n + 1
+end
+ok(n == 8 and ns.DeckSize() == deckBefore + 8 - inDeck and ns.P().xp == xpBefore + 32, "the round runs through: " .. n .. " cards, the new ones join the deck, +4 XP each")
+ok(Texts():find("Quick round done", 1, true), "the round's end card")
+-- nothing due: a round of new phrases from the next contract, taught as say-it-aloud
+local keep = {}
+for id, c in pairs(ns.P().srs) do keep[id] = c.d; c.d = ns.Today() + 5 end
+local nextL = ns.NextLesson()
+q = ns.QuickRound()
+ns.Book.Show("home")
+M.Button(SirrBook, "Go"):Click()
+local cur = ns.Practice.Current()
+ok(#q > 0 and not ns.P().srs[q[1]] and AR.items[q[1]].lesson == nextL.id and cur and cur.it.id == q[1], "with nothing due, the round is the next contract's new items (" .. nextL.t .. ")")
+ok((cur.it.m and cur.kind == "say" and cur.ask:find("New:", 1, true)) or (not cur.it.m and cur.kind ~= "say"),
+    "a new phrase is taught as say-it-aloud: " .. tostring(cur.kind) .. " / " .. tostring(cur.ask))
+ns.Practice.Reveal()
+ok(Texts():find(cur.it.t, 1, true), "Check shows how it's said")
+ns.Practice.Hide()
+for id, d in pairs(keep) do ns.P().srs[id].d = d end
 ns.Book.Show("review")
 local drill = M.Button(SirrBook, "Speaking drill (10)")
 ok(drill, "the review deck has a speaking drill")
@@ -288,9 +318,9 @@ texts = table.concat(M.Texts(SirrBook), "\n")
 ok(texts:find("Naayf", 1, true), "settings show the voice in use")
 M.Button(SirrBook, "Next voice") -- not shown until you've picked one
 M.Button(SirrBook, "Pick a voice"):Click()
-ok(SirrDB.set.voice == M.voices[1].name, "Pick a voice goes through the game's voices")
+ok(SirrDB.set.voices.ar == M.voices[1].name, "Pick a voice goes through the game's voices, and keeps it for Arabic")
 M.Button(SirrBook, "Pick for me"):Click()
-ok(SirrDB.set.voice == nil and ns.Speech.Voice().voiceID == 7, "Pick for me goes back to the Arabic voice")
+ok(SirrDB.set.voices.ar == nil and ns.Speech.Voice().voiceID == 7, "Pick for me goes back to the Arabic voice")
 M.Button(SirrBook, "Mute"):Click()
 ok(SirrDB.set.mute, "Mute")
 M.Button(SirrBook, "Unmute"):Click()
@@ -320,7 +350,7 @@ for _, lesson in ipairs(AR.lessons) do
     ns.Book.Show("lesson", lesson.id)
     for _, t in ipairs(WrongFont(SirrBook)) do wrongFont[#wrongFont + 1] = lesson.id .. ": " .. t end
 end
-for _, key in ipairs({ "contracts", "review", "letters", "trace", "dictionary", "settings" }) do
+for _, key in ipairs({ "home", "contracts", "review", "letters", "trace", "dictionary", "settings" }) do
     ns.Book.Show(key)
     for _, t in ipairs(WrongFont(SirrBook)) do wrongFont[#wrongFont + 1] = key .. ": " .. t end
 end
@@ -356,7 +386,7 @@ ok(ns.Book.Frame().mark and ns.Book.Frame().mark.__font == AR.font, "the header'
 
 -- === every tab ==================================================================================
 errs = #M.errors
-for _, key in ipairs({ "contracts", "review", "letters", "trace", "dictionary", "settings" }) do ns.Book.Show(key) end
+for _, key in ipairs({ "home", "contracts", "review", "letters", "trace", "dictionary", "settings" }) do ns.Book.Show(key) end
 ns.Book.Toggle()
 ok(not SirrBook:IsShown(), "the book closes")
 Sirr_OnCompartmentClick(nil, "LeftButton")

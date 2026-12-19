@@ -35,10 +35,10 @@ G.MOCK.addonDirs.Sirr_Arabic = ADDON
 ns = lua.table()      # the core's addon table
 for f in toc_files(CORE, "Sirr_Forever.toc"):
     load(open(os.path.join(CORE, f), encoding="utf-8").read(), "Sirr/" + f)("Sirr", ns)
+G.MOCK.Fire("ADDON_LOADED", "Sirr")   # as in the game: the core is loaded before its modules
 ar = lua.table()      # this module's
 for f in toc_files(ADDON, "Sirr_Arabic_Forever.toc"):
     load(open(os.path.join(ADDON, f), encoding="utf-8").read(), f)("Sirr_Arabic", ar)
-G.MOCK.Fire("ADDON_LOADED", "Sirr")
 G.MOCK.voices = lua.table_from([lua.table_from({"voiceID": 7, "name": "Microsoft Naayf - Arabic (Saudi)"})])
 
 fonts = {}
@@ -201,6 +201,7 @@ def shot(name):
     img.convert("RGB").save(os.path.join(OUT, name + ".png"))
 
 B = ns.Book
+B.Show("home"); shot("home")
 B.Show("contracts"); shot("contracts")
 B.Show("lesson", "s3"); shot("lesson_letters")
 B.Show("lesson", "v9"); shot("lesson_words")
@@ -236,6 +237,29 @@ for i in range(12):
     ns.Practice.Next()
 shot("practice_end")
 B.Show("review"); shot("review")
+G.MOCK.now = G.MOCK.now + 86400 + 60      # the next day: the contract's cards are due
+B.Show("home"); shot("home_due")
+G.MOCK.Button(G.SirrBook, "Go").Click(G.MOCK.Button(G.SirrBook, "Go"))
+for i in range(8):
+    ex = ns.Practice.Current()
+    if ex is None: break
+    if i < 3: shot("quick_%02d_%s" % (i, s(ex.kind)))
+    if ex.self:
+        if ex.reveal: ns.Practice.Reveal()
+        ns.Practice.Grade(True)
+    elif ex.build:
+        for want in range(1, len(list(ex.build.answer.values())) + 1):
+            for idx, slot in ex.build.tiles.items():
+                if slot == want: ns.Practice.Tile(idx)
+        ns.Practice.Check()
+    else:
+        for idx, o in ex.opts.items():
+            if o.right: ns.Practice.Choose(idx)
+    ns.Practice.Next()
+shot("quick_end")
+lua.execute("for _, c in pairs(Sirr.P().srs) do c.d = c.d + 30 end")
+B.Show("home"); G.MOCK.Button(G.SirrBook, "Go").Click(G.MOCK.Button(G.SirrBook, "Go"))
+shot("quick_new"); ns.Practice.Reveal(); shot("quick_new_checked"); ns.Practice.Hide()
 B.Show("letters"); shot("letters")
 B.Show("trace", "خ", 2)
 T = ar.Arabic.Trace

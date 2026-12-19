@@ -20,8 +20,8 @@ which has the book, the contracts, practice, the review deck and the settings.
   loud**, then check and grade yourself. You **shadow** the voice (say it along with it, then
   alone), **role-play** conversations by picking your replies, and older phrases are mixed into
   every new test.
-- **Today's session** (about 20 minutes): your due reviews first, mixed from every lesson, then one
-  new contract. The review deck also has a **speaking drill**.
+- **A quick round** on Sirr's Home page (8 cards, about 2 minutes): your due reviews first, mixed
+  from every lesson, then the next contract's new phrases. There's a **speaking drill** too.
 - **Pronunciation.** Phrases show how they're said, and **Say it with me (3x)** plays one three
   times for you to say along. The game's voices read Arabic the formal way, so where Egyptian
   differs, trust the transliteration (ج is said g; ق is a catch, and the voice is given a spelling
