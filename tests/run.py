@@ -89,14 +89,17 @@ registers = "pictures = ns.DATA.pictures" in open(os.path.join(ADDON, "Arabic.lu
 print(("ok  " if registers else "FAILED  ") + "Arabic.lua registers ns.DATA.pictures (the textures Data.lua lists)")
 # scenes never show a count (a say card for 4..10 would hint the answer); a word that also has a task
 # must be in pictures.MATCHED, the hand-checked pairs whose task is about what the picture shows
-countWords = [k for k, t in pictures.SCENES.items() if re.search(r"\d|finger|holds? up|\\bcount(s|ed|ing)?\\b", t, re.I)]
+COUNT = r"\d|finger|holds? up|\bcount(s|ed|ing)?\b"
+countSelf = bool(re.search(COUNT, "she counts coins", re.I)) and not re.search(COUNT, "at the counter", re.I)
+print(("ok  " if countSelf else "FAILED  ") + "the count check matches \"she counts coins\", not \"counter\"")
+countWords = [k for k, t in pictures.SCENES.items() if re.search(COUNT, t, re.I)]
 print(("ok  " if not countWords else "FAILED  ") + "no scene prompt shows a count (digit, finger, holds up, count) " + ", ".join(countWords))
 paired = {w for w in pictures.WORDS if w in pictures.TASKS}
 matched = set(getattr(pictures, "MATCHED", None) or ())
 unchecked = sorted(paired - matched)
 stale = sorted(matched - paired)
 print(("ok  " if not unchecked and not stale else "FAILED  ") + "every word picture with a task is in pictures.MATCHED (check the task is about the picture) " + ", ".join(unchecked + stale))
-picsOk = registers and not countWords and not unchecked and not stale and not bad and not counts and not unsafe and noText and modest and safeNames
+picsOk = registers and countSelf and not countWords and not unchecked and not stale and not bad and not counts and not unsafe and noText and modest and safeNames
 
 lua, load, core, ar = boot()
 G = lua.globals()
