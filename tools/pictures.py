@@ -27,6 +27,10 @@ Rules for the content:
     a contract no two tasks may fit the same phrase: set clearly different situations and name what
     sets each apart (to a man or a woman, the quick or the warmer form). Never "answer in one word"
     alone: say which word ("Say you went, in one word").
+  - An item with its own word picture shows THAT picture on its card instead of the scene, so its task
+    must be about what the picture shows (wāḥid/itnēn/talāta: oranges). Every WORDS key that also has a
+    TASK must be in MATCHED, checked by hand (tests/run.py fails otherwise). Scenes never show a count
+    (no digit, "finger", "holds up", "count"): one scene serves every phrase of its contract.
   - No word picture for a count above 3: image models miscount, and the picture would contradict the card.
   - A picture never names a thing that usually carries writing (calendar, menu, sign, price tag, clock,
     coin, screen, computer, phone, headset, controller, book, bottle, number plate ...) without saying
@@ -73,7 +77,7 @@ SCENES = {
     "e2": "HEROINE shakes hands with a smiling young woman at a friendly family gathering on a Cairo rooftop strung with plain paper lanterns, the Nile glinting in the distance.",
     "e3": "HEROINE, puzzled but cheerful, cups a hand to her ear while a fast-talking woman friend gestures across a small table in a Cairo coffee house, little swirl lines in the air between them.",
     "e4": "HEROINE holds open a carved wooden door for a smiling older man in a grey galabeya on a shady Cairo side street, her other hand on her heart in a polite greeting.",
-    "e5": "HEROINE holds up three fingers to a smiling seller at a fruit stall piled with mangoes and oranges, with no price tags, in a busy Cairo market, a few coins with plain faces in her other palm.",
+    "e5": "HEROINE hands a coin with a plain face to a smiling seller at a fruit stall piled with mangoes and oranges, with no price tags, in a busy Cairo market, her other hand open and ready to take the fruit.",
     "e6": "HEROINE sits at a small round metal table in a traditional Cairo coffee house with no signs or menus, while a cheerful waiter in a white shirt sets down a small coffee cup and a glass of tea, men chatting at other tables behind her.",
     "e7": "HEROINE sits at a cosy kitchen table in a Cairo flat, yawning, a plain game controller with blank buttons and a plate of flatbread in front of her, pushing a coffee cup away with a little grimace.",
     "e8": "HEROINE stands in a sunny Cairo square with a fountain and palm trees, one hand raised as she asks a friendly older woman in a long dress and headscarf something, looking curious.",
@@ -115,6 +119,12 @@ WORDS = {
     "talāta": "exactly three oranges in a row, nothing else",
 }
 
+# Words that also have a task, each checked by a person: the task is about what the picture shows.
+# An item with its own word picture shows THAT picture on its card instead of the contract's scene, so a
+# new word + task pair must be added here only after confirming the two agree (tests/run.py enforces it).
+# wāḥid / itnēn / talāta: pictures of 1 / 2 / 3 oranges; tasks: 1 / 2 / 3 oranges from the fruit seller.
+MATCHED = {"wāḥid", "itnēn", "talāta"}
+
 # how the phrase is said -> the English task on its say card
 TASKS = {
     # e1: hello, how are you?
@@ -133,8 +143,8 @@ TASKS = {
     "ismak ʾēh?": "A young man sits next to you on the bus and starts talking. Find out what he's called.",
     "inti minēn?": "Your new friend has an accent you can't place. Ask her what country she comes from.",
     "ana batʿallim ʿarabi": "Mona speaks to you very fast. Explain that you're still a student of the language.",
-    "ʿandi wilād": "Mona asks about your family. Tell her you're a mother.",
-    "furṣa saʿīda": "Mona introduces you to her sister. Tell the sister you're glad to have met her.",
+    "ʿandi wilād": "Mona asks about your family at home. Say you have little ones, using the 'I have' phrase.",
+    "furṣa saʿīda": "Mona introduces you to her sister. Say the polite line you use on meeting someone new.",
     "ana kamān": "Someone tells you they're glad to have met you. Say the feeling is mutual, in two words.",
     # e3: keep the talk going
     "mish fahma": "A man at the market says something you can't follow at all. Tell him it's lost on you.",
@@ -145,7 +155,7 @@ TASKS = {
     "mish ʿarfa": "A tourist asks you the way to a museum and you have no idea. Admit it.",
     "aywa": "Mona asks if you want to come along. Say a plain one-word yes.",
     "laʾ": "Mona asks if you're tired. You aren't: say a plain one-word no.",
-    "māshi": "Mona suggests meeting at six. Agree to the plan with the easygoing word for fine by me.",
+    "māshi": "Mona suggests meeting at six. Agree to the plan with the relaxed 'okay, fine'.",
     "shwayya shwayya": "You apologise for your Arabic and Mona encourages you. Say you're getting there gradually.",
     # e4: please, thanks, sorry
     "law samaḥt": "You need the waiter, a man, to come over. Get his attention politely.",
@@ -158,9 +168,9 @@ TASKS = {
     "itfaḍḍal": "You're holding the door and an older man is waiting. Wave him through first.",
     "itfaḍḍali": "Mona asked for her cup and you're holding it out to her. Offer it to her.",
     # e5: numbers
-    "wāḥid": "You want 1 loaf of bread. Tell the baker how many.",
-    "itnēn": "You need taxi seats for you and a friend: 2. Tell the driver how many.",
-    "talāta": "The metro line you need is number 3. Tell your friend which one.",
+    "wāḥid": "You want 1 orange from the fruit seller. Tell him how many.",
+    "itnēn": "You want 2 oranges for you and a friend. Tell the seller how many.",
+    "talāta": "You want 3 oranges for the trip home. Tell the seller how many.",
     "arbaʿa": "Your table at the restaurant is for 4 people. Tell the waiter how many.",
     "khamsa": "The mangoes cost 5 pounds a kilo. Tell your friend the price.",
     "sitta": "The party starts at 6. Tell Mona the hour.",
@@ -177,13 +187,13 @@ TASKS = {
     "bikām?": "You point at a pastry in the café's glass case. Ask its price.",
     "il-ḥisāb, law samaḥt": "You've finished your coffee at your table. Ask the waiter politely to bring the check.",
     # e7: want, like, have
-    "ana ʿayza anām": "It's past midnight and your friends want one more game. Tell them you want to go to bed.",
+    "ana ʿayza anām": "It's past midnight and your friends want one more game. Say what you'd like to do instead: sleep.",
     "baḥibb il-alʿāb": "A new friend asks about your hobbies. Tell her gaming is your thing.",
     "mabaḥibbish il-ʾahwa": "Mona offers you a cup of coffee. Tell her it's a drink you don't enjoy.",
     "ʿandi suʾāl": "The teacher finishes explaining. Raise your hand: there's something you want to ask.",
     "maʿandīsh waʾt": "A friend wants to chat, but you're about to miss your bus. Say you're short on time.",
     "fī mayya?": "You're parched after the walk and your host is in the kitchen. Ask whether the house has something to drink from the tap.",
-    "mish mushkila": "Mona asks if she can bring her cousin to game night. Say it's no trouble at all.",
+    "mish mushkila": "Mona asks if she can bring her cousin to game night. Say it's absolutely fine with you.",
     # e8: asking questions
     "ʾēh?": "Mona says she has a surprise for you. Ask what it is, with one word.",
     "mīn?": "Someone knocks at the door. Ask who it is, with one word.",
@@ -231,7 +241,7 @@ TASKS = {
     "ana gaʿāna": "Your stomach is growling. Tell Mona.",
     "ana zahʾāna": "The queue has gone on forever with nothing to do. Tell your friend how you feel.",
     "ḥilw ʾawi": "Mona shows you a beautiful embroidered dress. Admire it.",
-    "waḥashtīni": "Mona is back after a month away. Tell her she was missed.",
+    "waḥashtīni": "Mona is back after a month away. Tell her how empty the days felt without her.",
     # e14: playing together
     "yalla": "The whole group is ready at the dungeon door. Rally them to move.",
     "istanna": "Ahmed is running ahead while you're still selling loot. Ask him to hold on.",
