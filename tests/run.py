@@ -24,6 +24,10 @@ def boot(saved=None, pictures=None):
     """A fresh fake game: the core loaded and its ADDON_LOADED fired (with SirrDB as saved, Lua
     source, or none), then this module's files. -> the runtime, its loader, the core's ns, the module's."""
     lua = LuaRuntime(unpack_returned_tuples=True)
+    # Lua's print and Python's print share one output: both write whole lines at once, so on
+    # GitHub's servers (other buffer sizes) a line is never split by the other's output.
+    sys.stdout.reconfigure(line_buffering=True)
+    lua.execute('io.stdout:setvbuf("line")')
     load = lua.eval("function(src, name) local f, e = loadstring(src, '@' .. name); if not f then error(e) end; return f end")
     load(open(os.path.join(CORE, "tests", "mocks.lua"), encoding="utf-8").read(), "mocks.lua")()
     G = lua.globals()
