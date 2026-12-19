@@ -291,6 +291,21 @@ ns.Practice.Reveal()
 ok(Texts():find(cur.it.t, 1, true), "Check shows how it's said")
 ns.Practice.Hide()
 for id, d in pairs(keep) do ns.P().srs[id].d = d end
+-- a quick round never brings in a letter its contract hasn't taught yet (letters come in through
+-- their contract); the next contract's words still do
+do
+    local p = ns.P()
+    local keptDone, keptSrs = p.done, p.srs
+    p.done, p.srs = { [AR.lessons[1].id] = true }, {}
+    local ids, how = ns.QuickRound()
+    local letters, words = {}, 0
+    for _, id in ipairs(ids) do
+        if AR.items[id].k == "L" then letters[#letters + 1] = id elseif how[id] == "new" then words = words + 1 end
+    end
+    ok(ns.NextLesson() == AR.lessons[2] and #letters == 0 and words > 0,
+        ("a quick round before \"%s\": its new words (%d), none of its letters (%s)"):format(AR.lessons[2].plain, words, table.concat(letters, ",")))
+    p.done, p.srs = keptDone, keptSrs
+end
 ns.Book.Show("review")
 local drill = M.Button(SirrBook, "Speaking drill (10)")
 ok(drill, "the review deck has a speaking drill")
