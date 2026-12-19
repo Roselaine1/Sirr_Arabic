@@ -384,6 +384,67 @@ ns.Practice.Hide()
 M.voices = {}
 ok(ns.Book.Frame().mark and ns.Book.Frame().mark.__font == AR.font, "the header's mark is drawn in the Arabic font")
 
+-- === pop quizzes in Arabic ====================================================================
+-- the small card asks Arabic cards with Arabic's font, kinds and scoring, and leaves the book alone
+local Q = ns.Quiz
+local function QuizAnswer(right)
+    local ex = Q.Current()
+    if not ex then return end
+    if ex.self then
+        if ex.reveal and not Q.Frame().yes:IsShown() then M.Button(SirrPopQuiz, "Check"):Click() end
+        Q.Frame()[right and "yes" or "no"]:Click()
+    else
+        for i, o in ipairs(ex.opts) do
+            if (o.right and right) or (not o.right and not right) then Q.Frame().opts[i]:Click() break end
+        end
+    end
+    Q.Frame().next:Click()
+end
+SirrBook:Hide()
+local quizFont, quizKinds, quizBad, xpQuiz, shows = {}, {}, {}, ns.P().xp, 0
+for round = 1, 12 do
+    if Q.Show() then shows = shows + 1 end
+    for _ = 1, 3 do
+        local ex = Q.Current()
+        if not ex then break end
+        quizKinds[ex.kind] = true
+        if ex.build or not (ex.self or (ex.opts and #ex.opts <= 4)) then quizBad[#quizBad + 1] = ex.kind end
+        for _, t in ipairs(WrongFont(SirrPopQuiz)) do quizFont[#quizFont + 1] = ex.kind .. ": " .. t end
+        if ex.reveal then
+            M.Button(SirrPopQuiz, "Check"):Click()
+            for _, t in ipairs(WrongFont(SirrPopQuiz)) do quizFont[#quizFont + 1] = ex.kind .. " checked: " .. t end
+        end
+        QuizAnswer(round % 2 == 0)
+        for _, t in ipairs(WrongFont(SirrPopQuiz)) do quizFont[#quizFont + 1] = ex.kind .. " answered: " .. t end
+    end
+end
+ok(shows == 12 and Q.Lang() == "ar", "pop quizzes show Arabic cards")
+local seenKinds = {}
+for k in pairs(quizKinds) do seenKinds[#seenKinds + 1] = k end
+table.sort(seenKinds)
+ok(#quizBad == 0 and quizKinds.say, "quiz cards are say-it-aloud or a choice, never building (" .. table.concat(seenKinds, ",") .. ")")
+ok(#quizFont == 0, "every baked Arabic text on the pop quiz is drawn in the Arabic font (" .. #quizFont .. " not) " .. table.concat(quizFont, " | ", 1, math.min(3, #quizFont)))
+ok(ns.P().xp > xpQuiz and Q.Frame().mark.__font == AR.font and Q.Frame().mark.__text == AR.text.mark, "answers earn Arabic XP; the card's header shows Arabic's mark in its font")
+-- letters only: Arabic's own letter kinds on the small card
+local keptSrs = ns.P().srs
+ns.P().srs = { ["L:ب"] = { b = 1, d = ns.Today() - 2 }, ["L:ت"] = { b = 0, d = ns.Today() + 1 }, ["L:ث"] = { b = 2, d = ns.Today() + 3 } }
+local letterKinds, letterFont = {}, 0
+for _ = 1, 6 do
+    Q.Show()
+    for _ = 1, 3 do
+        local ex = Q.Current()
+        if not ex then break end
+        letterKinds[#letterKinds + 1] = ex.kind
+        letterFont = letterFont + #WrongFont(SirrPopQuiz)
+        QuizAnswer(true)
+    end
+end
+ok(#letterKinds == 18 and not table.concat(letterKinds, ","):find("buildL") and letterFont == 0,
+    "letter cards use Arabic's letter kinds on the card (" .. table.concat(letterKinds, ",", 1, 6) .. "...)")
+ns.P().srs = keptSrs
+SirrPopQuiz:Hide()
+ok(#M.errors == 0, "pop quizzes in Arabic: no errors " .. table.concat(M.errors, " | "))
+
 -- === every tab ==================================================================================
 errs = #M.errors
 for _, key in ipairs({ "home", "contracts", "review", "letters", "trace", "dictionary", "settings" }) do ns.Book.Show(key) end
