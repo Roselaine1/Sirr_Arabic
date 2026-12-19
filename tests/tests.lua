@@ -187,7 +187,8 @@ for _, lesson in ipairs(AR.lessons) do
     local q = ns.Contracts.Queue(lesson)
     for _, ex in ipairs(q) do
         if ex.self then
-            if not (ex.english or ex.big) then M.errors[#M.errors + 1] = lesson.id .. " " .. ex.kind .. " shows nothing" end
+            -- (a say card with a task asks with the task instead of the plain meaning)
+            if not (ex.english or ex.big or (ex.kind == "say" and ex.it.task and ex.ask:find(ex.it.task, 1, true))) then M.errors[#M.errors + 1] = lesson.id .. " " .. ex.kind .. " shows nothing" end
         elseif not ex.build then
             local rights = 0
             for _, o in ipairs(ex.opts) do if o.right then rights = rights + 1 end end
@@ -497,6 +498,125 @@ M.voices = {}
 ns.P().srs = keptSrs
 SirrPopQuiz:Hide()
 ok(#M.errors == 0, "pop quizzes in Arabic: no errors " .. table.concat(M.errors, " | "))
+
+-- === pictures and tasks (tools/pictures.py, merged by tools/build_data.py) =====================
+-- tests/run.py passes PIC_SCENES (lesson ids with a scene), PIC_WORDS (item id -> picture key),
+-- PIC_TASKS (item id -> task) and PIC_LISTED (keys whose texture exists), and has checked the files.
+local sceneOf, nScenes = {}, 0
+for _, id in ipairs(PIC_SCENES or {}) do sceneOf[id] = true; nScenes = nScenes + 1 end
+local lessonOf = {}
+for _, L in ipairs(AR.lessons) do lessonOf[L.id] = L end
+local scenesSpeak = nScenes > 0
+for id in pairs(sceneOf) do if not (lessonOf[id] and lessonOf[id].speak) then scenesSpeak = false end end
+ok(scenesSpeak, "scenes only for speaking (Egyptian) contracts, none for reading ones (" .. nScenes .. ")")
+local noScene = {}
+for _, L in ipairs(AR.lessons) do
+    if L.speak and not sceneOf[L.id] then noScene[#noScene + 1] = L.id end
+end
+ok(#noScene == 0, "every Egyptian speaking contract (each a situation) has a scene " .. table.concat(noScene, ","))
+local nWords = 0
+for _ in pairs(PIC_WORDS or {}) do nWords = nWords + 1 end
+ok(nWords >= 20 and nWords <= 30, "20-30 word pictures (" .. nWords .. ")")
+local wordsOk = true
+for id in pairs(PIC_WORDS or {}) do
+    local it = AR.items[id]
+    if not (it and (it.k == "W" or it.k == "P") and not it.a:find(" ")) then wordsOk = false end
+end
+ok(wordsOk, "every word picture is for a single word of the course")
+-- a meaning as plain words: lower case, no " · ..." explanation, no (...) asides, punctuation as spaces
+local function Plain(text)
+    local s = text:lower():gsub(" \194\183 .*$", ""):gsub("%b()", " ")
+    s = s:gsub("[^%w']", " "):gsub("'", " ")
+    return " " .. s:gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "") .. " "
+end
+local function Words(s) local n = 0; for _ in s:gmatch("%S+") do n = n + 1 end; return n end
+-- the meaning, whole and each of its parts between commas and semicolons, of 3+ words
+local function Quoted(task, meaning)
+    local t = Plain(task)
+    local parts = { (meaning:gsub(" \194\183 .*$", "")) }
+    for seg in parts[1]:gsub("%b()", " "):gmatch("[^,;]+") do parts[#parts + 1] = seg end
+    for _, part in ipairs(parts) do
+        local m = Plain(part)
+        if Words(m) >= 3 and t:find(m, 1, true) then return part end
+    end
+    return nil
+end
+ok(Quoted("Say: I have a question.", "I have a question") and not Quoted("Raise your hand.", "I have a question")
+    and Quoted("Ask, can you say that again.", "can you say that again? (to a man)"), "the quote check sees a meaning copied into a task")
+local tasks, missingTask, quoting, stale = 0, {}, {}, {}
+local seenTask = {}
+for _, L in ipairs(AR.lessons) do
+    for _, it in ipairs(L.items) do
+        if it.task then
+            if not seenTask[it.id] then tasks = tasks + 1; seenTask[it.id] = true end
+            if it.k ~= "P" then stale[#stale + 1] = it.id .. " (not a phrase)" end
+            if PIC_TASKS[it.id] ~= it.task then stale[#stale + 1] = it.t end
+            local q = Quoted(it.task, it.m)
+            if q then quoting[#quoting + 1] = it.t .. " (" .. q .. ")" end
+        end
+        if sceneOf[L.id] and it.k == "P" and not it.task then missingTask[#missingTask + 1] = it.t end
+    end
+end
+local nTasks = 0
+for _ in pairs(PIC_TASKS or {}) do nTasks = nTasks + 1 end
+ok(#stale == 0 and tasks == nTasks, "Data.lua's tasks are pictures.py's (run python3 tools/build_data.py) " .. table.concat(stale, ", "))
+ok(#missingTask == 0, "every phrase of a scene contract has a task " .. table.concat(missingTask, ", "))
+ok(#quoting == 0, "no task copies its meaning word for word " .. table.concat(quoting, ", "))
+ok(tasks >= 100, "tasks: " .. tasks .. " (on phrases only)")
+local same, oneWord, longTask, notEnglish = {}, {}, {}, {}
+for _, L in ipairs(AR.lessons) do
+    local seen = {}
+    for _, it in ipairs(L.items) do
+        if it.task then
+            local k = Plain(it.task)
+            if seen[k] then same[#same + 1] = L.id .. ": " .. seen[k] .. " / " .. it.t end
+            seen[k] = it.t
+            if k:find(" answer in one word ", 1, true) then oneWord[#oneWord + 1] = it.t end
+            if #it.task > 140 or select(2, it.task:gsub("[.!?]%s", "")) > 1 then longTask[#longTask + 1] = it.t end
+            if it.task:find("[\216-\219]") then notEnglish[#notEnglish + 1] = it.t end
+        end
+    end
+end
+ok(Plain("Answer, in ONE word!") == " answer in one word " and Plain("x") ~= Plain("y"), "tasks are compared without case or punctuation")
+ok(#same == 0, "no two tasks in a contract are the same " .. table.concat(same, ", "))
+ok(#oneWord == 0, "no task just says \"answer in one word\" " .. table.concat(oneWord, ", "))
+ok(#longTask == 0, "every task is short: one or two sentences " .. table.concat(longTask, ", "))
+ok(#notEnglish == 0, "every task is English (no Arabic script, which would show boxes) " .. table.concat(notEnglish, ", "))
+-- pictures: only those with a texture file are listed, and each lesson scene / item pic names one
+local P = "Interface\\AddOns\\Sirr_Arabic\\Pictures\\"
+local pathsOk, refsOk, listedOk = true, true, true
+for key, path in pairs(AR.pictures or {}) do
+    if path ~= P .. key then pathsOk = false end
+    if not PIC_LISTED[key] then listedOk = false end
+end
+for key in pairs(PIC_LISTED or {}) do
+    if not (AR.pictures and AR.pictures[key]) then listedOk = false end
+end
+for _, L in ipairs(AR.lessons) do
+    if L.scene and not (AR.pictures and AR.pictures[L.scene] and sceneOf[L.id] and L.scene == L.id) then refsOk = false end
+    if sceneOf[L.id] and PIC_LISTED[L.id] and L.scene ~= L.id then refsOk = false end
+    for _, it in ipairs(L.items) do
+        if it.pic and not (AR.pictures and AR.pictures[it.pic] and PIC_WORDS[it.id] == it.pic) then refsOk = false end
+        if PIC_WORDS[it.id] and PIC_LISTED[PIC_WORDS[it.id]] and it.pic ~= PIC_WORDS[it.id] then refsOk = false end
+    end
+end
+ok(AR.pictures == DATA.pictures, "the registered pictures are ns.DATA's")
+ok(pathsOk, "every picture's path is Interface\\AddOns\\Sirr_Arabic\\Pictures\\<key>")
+ok(listedOk, "Data.lua lists exactly the pictures whose texture file exists")
+ok(refsOk, "every scene and word picture named in the data is listed in pictures")
+ok(AR.pictures == nil or next(AR.pictures) ~= nil, "no pictures yet: the module lists none (not an empty table)")
+do
+    local phrase
+    for _, L in ipairs(AR.lessons) do
+        if L.id == "e6" then for _, it in ipairs(L.items) do if it.k == "P" and it.task and not phrase then phrase = it end end end
+    end
+    ns.SetLang("ar")
+    local ex = phrase and ns.Practice.Make(phrase, "say")
+    ok(ex and ex.ask and ex.ask:find(phrase.task, 1, true) and ex.english == nil, "an Arabic say card asks with the phrase's task")
+    local mean = phrase and ns.Practice.Make(phrase, "mean")
+    ok(mean and mean.pic == nil, "a mean card never shows a picture")
+end
+ok(#M.errors == 0, "pictures: no errors " .. table.concat(M.errors, " | "))
 
 -- === every tab ==================================================================================
 errs = #M.errors

@@ -215,6 +215,7 @@ Sirr.RegisterLanguage({
     voice = { "Arabic", "Hoda", "Naayf", "Hamed", "Salma", "Zariyah", "Shakir", "Fatima", "Hamdan" },
     units = ns.DATA.units,
     lessons = ns.DATA.lessons,
+    pictures = ns.DATA.pictures, -- only those whose texture file is in Pictures\ (tools/pictures.py)
     kinds = KINDS,
     feedback = Feedback,
     onAnswer = OnAnswer,

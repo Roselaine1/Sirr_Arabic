@@ -21,6 +21,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from course import LETTERS, LESSONS, UNITS, EXTRA, UI  # noqa: E402
 from bake import bake  # noqa: E402
+import pictures  # noqa: E402
 
 SRC_FONT = os.path.join(HERE, "Amiri-Regular.ttf")
 OUT_FONT = os.path.join(ROOT, "Fonts", "SirrNaskh.ttf")
@@ -99,6 +100,9 @@ def tiles_letters(word):
 
 
 def build():
+    pictures.check()
+    have = set(pictures.existing())
+    tasks, words = pictures.task_ids(), pictures.word_ids()
     bk = Baker()
 
     def word_item(k, a, t, m, f=None, v=None):
@@ -129,12 +133,20 @@ def build():
         for c in L.get("letters", ""):
             items.append(dict(k="L", c=c, id="L:" + c))
         for a, t, m in L.get("w", []):
-            items.append(word_item("W", a, t, m))
+            it = word_item("W", a, t, m)
+            if words.get(it["id"]) in have:
+                it["pic"] = words[it["id"]]
+            items.append(it)
         for row in L.get("p", []):
             a, t, m = row[:3]
             f = row[3] if len(row) > 3 else None
             v = row[4] if len(row) > 4 else None
-            items.append(word_item("P", a, t, m, f=f, v=v))
+            it = word_item("P", a, t, m, f=f, v=v)
+            if it["id"] in tasks:
+                it["task"] = tasks[it["id"]]
+            if words.get(it["id"]) in have:
+                it["pic"] = words[it["id"]]
+            items.append(it)
         prev = None
         for row in L.get("d", []):
             sp, a, t, m = row[:4]
@@ -147,7 +159,8 @@ def build():
             items.append(it)
         lessons.append(dict(id=L["id"], u=L["u"], t=bk.show(L["t"]), plain=plain(L["t"]), sub=bk.show(L["sub"]), who=L.get("who"),
                             speak=L["u"] == 0, intro=[bk.show(p) for p in L["intro"]],
-                            letters=list(L.get("letters", "")), items=items))
+                            letters=list(L.get("letters", "")), items=items,
+                            scene=L["id"] if L["id"] in pictures.SCENES and L["id"] in have else None))
     # every letter alone, for answer tiles and anywhere a letter stands by itself
     for c, *_ in LETTERS:
         bk.word(c)
@@ -172,14 +185,20 @@ def write_lua(bk, letters, lessons, codes):
         "-- Every Arabic text has its real spelling (a, for speech and search) and a shown form (s):",
         "-- each Arabic word there is one ready-typeset glyph in Fonts\\SirrNaskh.ttf, laid out right to left.",
         "",
-        "-- It all goes on this addon's own table: ns.DATA = { units, letters, lessons, alone, extra, uiAr }.",
+        "-- It all goes on this addon's own table: ns.DATA = { units, letters, lessons, alone, extra, uiAr, pictures }.",
         "",
         "local _, ns = ...",
         "local D = {}",
         "ns.DATA = D",
         "D.units = { " + ", ".join(lua_str(u) for u in UNITS) + " }",
-        "D.letters = {",
     ]
+    have = pictures.existing()
+    if have:   # only the pictures whose texture file is in Pictures\ (tools/pictures.py)
+        out.append("D.pictures = {")
+        for key in have:
+            out.append("    %s = %s," % (key, lua_str(pictures.TEXTURE_PATH + key)))
+        out.append("}")
+    out.append("D.letters = {")
     for L in letters:
         out.append("    { c = %s, cs = %s, n = %s, ns = %s, name = %s, t = %s, tip = %s, w = %s, ws = %s, wt = %s, wm = %s, j = %s,\n"
                    "      forms = { %s } }," % (
@@ -189,9 +208,10 @@ def write_lua(bk, letters, lessons, codes):
     out.append("}")
     out.append("D.lessons = {")
     for L in lessons:
-        out.append("    { id = %s, u = %d, t = %s, plain = %s, sub = %s, letters = { %s }%s%s," % (
+        out.append("    { id = %s, u = %d, t = %s, plain = %s, sub = %s, letters = { %s }%s%s%s," % (
             lua_str(L["id"]), L["u"] + 1, S(L["t"]), lua_str(L["plain"]), S(L["sub"]), ", ".join(lua_str(c) for c in L["letters"]),
-            ", speak = true" if L["speak"] else "", (", who = " + lua_str(L["who"])) if L["who"] else ""))
+            ", speak = true" if L["speak"] else "", (", who = " + lua_str(L["who"])) if L["who"] else "",
+            (", scene = " + lua_str(L["scene"])) if L["scene"] else ""))
         out.append("      intro = { %s }," % ", ".join(S(p) for p in L["intro"]))
         out.append("      items = {")
         for it in L["items"]:
@@ -207,6 +227,10 @@ def write_lua(bk, letters, lessons, codes):
                 extra += ", f = %s, fa = %s" % (S(it["f"]), lua_str(it["fa"]))
             if "v" in it:
                 extra += ", v = %s" % lua_str(it["v"])
+            if "task" in it:
+                extra += ", task = %s" % lua_str(it["task"])
+            if "pic" in it:
+                extra += ", pic = %s" % lua_str(it["pic"])
             if "ps" in it:
                 extra += ", ps = %s, pa = %s, pt = %s, pm = %s" % (S(it["ps"]), lua_str(it["pa"]), lua_str(it["pt"]), lua_str(it["pm"]))
             sp = ", sp = %s" % lua_str(it["sp"]) if it["k"] == "D" else ""

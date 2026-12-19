@@ -32,6 +32,11 @@ which has the book, the contracts, practice, the review deck and the settings.
   Settings. No Arabic voice yet? Settings shows how to add one: Windows Settings > Time & language >
   Speech > Manage voices > Add voices > Arabic, then restart the game. Without a voice the course still
   works; listening questions just don't come up.
+- **Pictures and tasks.** Each speaking contract has a scene picture (a 1950s cartoon of you in
+  Cairo: at a coffee house, in a market, asking the way, at your computer with the guild), and single
+  words such as door, moon and dragon get their own. When you practise saying a phrase, the card sets
+  the scene in English ("The waiter reaches for the sugar bowl. Tell him you want your drink with none
+  of it.") instead of just giving the meaning. A card whose picture isn't there yet simply shows none.
 - **Review deck.** Every fulfilled contract's letters and words go into a deck. Cards you get right
   come back later and later (1, 1, 2, 4, 8, 16, 32 days); cards you miss come back the next day.
 - **Letters.** All 28 letters right to left, with their shapes, sounds and an example word.
@@ -71,6 +76,12 @@ and `python3 tests/run.py` (needs `pip install lupa`, and Sirr cloned next to th
 `SIRR_CORE=/path/to/Sirr`). `python3 tools/preview.py` draws every page as a picture in
 `/tmp/sirr_preview`, without the game. `python3 tools/export_phrases.py` writes
 every Egyptian phrase to a spreadsheet for a native speaker to check.
+
+Pictures: `tools/pictures.py` holds the prompts (one style, the same heroine in every scene, no
+writing in any picture), which words get a picture and every phrase's English task;
+`python3 tools/pictures.py --missing` lists the pictures with no texture yet. Their 1024 px PNGs go in
+`art-src/` (not committed), and `python3 $SIRR_CORE/tools/make_textures.py art-src Pictures --scenes e1,e2,...,e14`
+makes `Pictures/*.tga`; then run `python3 tools/build_data.py`, which lists only the pictures whose file exists.
 
 ## Credits
 

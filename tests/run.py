@@ -45,8 +45,54 @@ def boot(saved=None):
     return lua, load, core, ar
 
 
+# The pictures (tools/pictures.py): its keys name real lessons and items (else it exits here), every
+# listed texture file is a power-of-two picture of its size, and the prompts keep to the rules.
+# (Data.lua's tasks and picture lists are compared with pictures.py in tests.lua: rebuilding needs
+# HarfBuzz, which the tests don't.)
+import re  # noqa: E402
+sys.path.insert(0, os.path.join(ADDON, "tools"))
+import pictures  # noqa: E402
+pictures.check()
+bad = []
+for key in pictures.existing():
+    from PIL import Image
+    try:
+        with Image.open(os.path.join(ADDON, "Pictures", key + ".tga")) as img:
+            want = pictures.SIZE[pictures.kind(key)]
+            if img.size != (want, want):
+                bad.append("%s is %dx%d, not %d" % (key, img.size[0], img.size[1], want))
+    except Exception as e:  # noqa: BLE001
+        bad.append("%s: %s" % (key, e))
+print(("ok  " if not bad else "FAILED  ") + "every listed picture is a texture of a power-of-two size " + ", ".join(bad))
+counts = [w for w in pictures.WORDS if pictures.COUNT_ABOVE_3.search(pictures.meaning_of(w))]
+print(("ok  " if not counts else "FAILED  ") + "no word picture of a count above 3 " + ", ".join(counts))
+WRITING = (r"\b(calendars?|menus?|signs?|price tags?|screens?|computers?|monitors?|laptops?|phones?|headsets?|controllers?"
+           r"|notebooks?|books?|newspapers?|posters?|labels?|boards?|keyboards?|clocks?|coins?|banknotes?|tickets?"
+           r"|bottles?|packets?|number plates?|licen[cs]e plates?|meters?)\b")
+SAFE = r"\b(plain|blank|unbranded|unlabelled|no|without|empty)\b"
+unsafe = []
+for key, _k, text in pictures.keys():
+    for clause in re.split(r"[,;:.]", text):
+        if re.search(WRITING, clause, re.I) and not re.search(SAFE, clause, re.I):
+            unsafe.append("%s: %s" % (key, clause.strip()))
+print(("ok  " if not unsafe else "FAILED  ") + "pictures say every thing that could carry writing is plain or blank " + " | ".join(unsafe))
+noText = pictures.NO_TEXT.startswith("No text") and "Arabic" in pictures.NO_TEXT and all(
+    pictures.prompt(k).startswith(pictures.STYLE) and pictures.prompt(k).endswith(pictures.NO_TEXT) for k, _, _ in pictures.keys())
+print(("ok  " if noText else "FAILED  ") + "every prompt starts with the style and ends with its no-text line (no Arabic or any writing)")
+modest = all("modest" in pictures.prompt(k) and "Cairo" in pictures.prompt(k) for k in pictures.SCENES)
+print(("ok  " if modest else "FAILED  ") + "every scene is everyday Cairo, everyone in modest everyday clothes")
+safeNames = all(re.fullmatch(r"(e\d+|w_[a-z0-9_]+)", k) for k, _, _ in pictures.keys())
+print(("ok  " if safeNames else "FAILED  ") + "picture keys are safe file names (lesson ids, w_ + plain ASCII)")
+registers = "pictures = ns.DATA.pictures" in open(os.path.join(ADDON, "Arabic.lua"), encoding="utf-8").read()
+print(("ok  " if registers else "FAILED  ") + "Arabic.lua registers ns.DATA.pictures (the textures Data.lua lists)")
+picsOk = registers and not bad and not counts and not unsafe and noText and modest and safeNames
+
 lua, load, core, ar = boot()
 G = lua.globals()
+G.PIC_SCENES = lua.table_from(sorted(pictures.SCENES))
+G.PIC_WORDS = lua.table_from(pictures.word_ids())
+G.PIC_TASKS = lua.table_from(pictures.task_ids())
+G.PIC_LISTED = lua.table_from({k: True for k in pictures.existing()})
 mine = toc_files(ADDON, "Sirr_Arabic_Forever.toc")
 # for the "without the core" check: the module's files, and a loader for them
 G.MODULE_FILES = lua.table_from(mine)
@@ -56,4 +102,4 @@ failed = load(open(os.path.join(HERE, "tests.lua"), encoding="utf-8").read(), "t
 # a player's save from Sirr 1.x (Arabic only, before languages), loaded by the core before the module
 lua, load, core, ar = boot(open(os.path.join(HERE, "old_save_data.lua"), encoding="utf-8").read())
 failed = load(open(os.path.join(HERE, "old_save.lua"), encoding="utf-8").read(), "old_save.lua")(core, ar) or failed
-sys.exit(1 if failed else 0)
+sys.exit(1 if failed or not picsOk else 0)
