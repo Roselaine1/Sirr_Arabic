@@ -233,5 +233,7 @@ Sirr.RegisterLanguage({
         done = "You can read the secret script.",
         speakNote = "The game's voice reads Arabic the formal way. Where it differs from Egyptian (jīm is said g, as in go), trust the transliteration.",
         sample = "السَّلَامُ عَلَيْكُمْ",
+        twin = "Written:",
+        twinAsk = "That's how people say it. Which is the formal, written way?",
     },
 })
