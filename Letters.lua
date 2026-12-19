@@ -22,18 +22,19 @@ function A.LettersPage(page, pick)
     local about = U.Text(h, 15, U.FADED)
     about:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4); about:SetWidth(560)
     about:SetText("Read right to left, from the top right. Sand tiles never join the next letter.")
+    local top = 20 + U.Height(title) + 4 + U.Height(about, 560) + 10
 
     local known = Sirr.P().known
     for i, L in ipairs(ns.DATA.letters) do
         local row, col = math.floor((i - 1) / 7), (i - 1) % 7
-        local b = U.Button(h, "", 76, 96, function() selected = i; Sirr.Speech.Say(L.n); B.Show("letters") end, "plain", 36)
-        b:SetPoint("TOPLEFT", 24 + (6 - col) * 82, -120 - row * 102)   -- right to left
+        local b = U.Button(h, "", 76, 100, function() selected = i; Sirr.Speech.Say(L.n); B.Show("letters") end, "plain", 36)
+        b:SetPoint("TOPLEFT", 24 + (6 - col) * 82, -top - row * 106)   -- right to left
         U.Target(b.text)
         b.text:ClearAllPoints()
-        b.text:SetPoint("TOP", 0, -4); b.text:SetWidth(70)
+        b.text:SetPoint("TOP", 0, -3); b.text:SetWidth(70)
         b.text:SetText(L.cs)
         local t = U.Text(b, 13, U.FADED, "CENTER")
-        t:SetPoint("BOTTOM", 0, 6); t:SetWidth(70)
+        t:SetPoint("BOTTOM", 0, 3); t:SetWidth(70)
         t:SetText(L.t)
         if not L.j then b.bg:SetVertexColor(0.93, 0.83, 0.62, 1) end
         if i == selected then U.SetBorderColor(b, U.WINE, 1) end
@@ -47,37 +48,46 @@ function A.LettersPage(page, pick)
     local L = ns.DATA.letters[selected]
     local d = U.Card(h, 400, 540)
     d:SetPoint("TOPRIGHT", -24, -20)
+    -- top to bottom, each as tall as its text; the example word and the buttons at the bottom
+    local function Put(fs, y, x, width, point)
+        fs:ClearAllPoints()
+        fs:SetPoint(point or "TOP", d, point or "TOP", x or 0, -y); fs:SetWidth(width)
+        return y + (point and U.Height(fs, width) or U.Fit(fs, width))   -- (paragraphs wrap as they are)
+    end
     local big = U.TText(d, 80, U.WINE, "CENTER")
-    big:SetPoint("TOP", 0, 0); big:SetWidth(380)
     big:SetText(L.cs)
+    local y = Put(big, 2, 0, 380) + 2
     local name = U.TText(d, 18, U.INK, "CENTER")
-    name:SetPoint("TOP", 0, -138); name:SetWidth(380)
     name:SetText(("%s  ·  %s  ·  sound  %s"):format(L.name, L.ns, L.t))
+    y = Put(name, y, 0, 380) + 6
     local tip = U.TText(d, 15, U.INK)
-    tip:SetPoint("TOPLEFT", 16, -172); tip:SetWidth(368)
     tip:SetText(L.tip)
+    y = Put(tip, y, 16, 368, "TOPLEFT") + 10
     local labels = { "alone", "start", "middle", "end" }
     for i = 1, 4 do
         local box = U.Card(d, 86, 96)
-        box:SetPoint("TOPRIGHT", -16 - (i - 1) * 92, -268)   -- right to left
+        box:SetPoint("TOPRIGHT", -16 - (i - 1) * 92, -y)   -- right to left
         local f = U.TText(box, 38, U.INK, "CENTER")
-        f:SetPoint("TOP", 0, 2); f:SetWidth(84)
+        f:SetPoint("TOP", 0, -2); f:SetWidth(84)
         f:SetText(L.forms[i])
         local l = U.Text(box, 12, U.FADED, "CENTER")
-        l:SetPoint("BOTTOM", 0, 6); l:SetWidth(84)
+        l:SetPoint("BOTTOM", 0, 3); l:SetWidth(84)
         l:SetText(labels[i])
     end
+    y = y + 96 + 8
     if not L.j then
         local nj = U.Text(d, 13, U.FADED)
-        nj:SetPoint("TOPLEFT", 16, -372); nj:SetWidth(368)
         nj:SetText("This letter never joins to the one after it, so its start and middle shapes match its alone and end shapes.")
+        Put(nj, y, 16, 368, "TOPLEFT")
     end
     local word = U.TText(d, 34, U.INK, "RIGHT")
-    word:SetPoint("BOTTOMRIGHT", -16, 52); word:SetWidth(200)
+    word:SetPoint("BOTTOMRIGHT", -16, 54); word:SetWidth(190)
     word:SetText(L.ws)
+    U.Fit(word, 190)
     local wm = U.Text(d, 15, U.INK)
-    wm:SetPoint("BOTTOMLEFT", 16, 64); wm:SetWidth(170)
+    wm:SetPoint("BOTTOMLEFT", 16, 58); wm:SetWidth(170); wm:SetJustifyV("BOTTOM")
     wm:SetText(L.wt .. "  ·  " .. L.wm)
+    U.Fit(wm, 170)
     local hn = U.Button(d, "Hear the name", 130, 30, function() Sirr.Speech.Say(L.n) end)
     hn:SetPoint("BOTTOMLEFT", 16, 16)
     local hw = U.Button(d, "Hear the word", 130, 30, function() Sirr.Speech.Say(L.w) end)

@@ -120,38 +120,49 @@ end
 
 -- === THE LETTERS ON A LESSON PAGE ============================================================
 
-local LETTER_CARD_H = 420
+-- A letter's card: big, its name, its four shapes, how to say it; as tall as its texts. -> card, height
 function A.LetterCard(parent, L, w)
     local U = Sirr.UI
-    local card = U.Card(parent, w, LETTER_CARD_H)
+    local card = U.Card(parent, w, 400)
+    local function Put(fs, y, width)
+        fs:SetPoint("TOP", card, "TOP", 0, -y); fs:SetWidth(width)
+        return y + U.Fit(fs, width)
+    end
     local big = U.TText(card, 64, U.WINE, "CENTER")
-    big:SetPoint("TOP", 0, 0); big:SetWidth(w - 20)
     big:SetText(L.cs)
+    local y = Put(big, 2, w - 20) + 2
     local name = U.TText(card, 17, U.INK, "CENTER")
-    name:SetPoint("TOP", 0, -112); name:SetWidth(w - 20)
     name:SetText(("%s  ·  %s  ·  sounds like  %s"):format(L.name, L.ns, L.t))
+    y = Put(name, y, w - 20) + 8
     -- its four shapes, right to left like the script
     local labels = { "alone", "start", "middle", "end" }
     local cell = (w - 24) / 4
+    local fh = 0
     for i = 1, 4 do
         local f = U.TText(card, 32, U.INK, "CENTER")
-        f:SetPoint("TOPRIGHT", -12 - (i - 1) * cell, -146); f:SetWidth(cell)
+        f:SetPoint("TOPRIGHT", -12 - (i - 1) * cell, -y); f:SetWidth(cell)
         f:SetText(L.forms[i])
+        fh = math.max(fh, U.Fit(f, cell))
+    end
+    for i = 1, 4 do
         local l = U.Text(card, 12, U.FADED, "CENTER")
-        l:SetPoint("TOPRIGHT", -12 - (i - 1) * cell, -206); l:SetWidth(cell)
+        l:SetPoint("TOPRIGHT", -12 - (i - 1) * cell, -(y + fh)); l:SetWidth(cell)
         l:SetText(labels[i])
     end
+    y = y + fh + 12 * U.LINE + 10
     local tip = U.TText(card, 15, U.INK)
-    tip:SetPoint("TOPLEFT", 12, -236); tip:SetWidth(w - 24)
+    tip:SetPoint("TOPLEFT", 12, -y); tip:SetWidth(w - 24)
     tip:SetText(L.tip)
+    y = y + U.Height(tip, w - 24) + 10
     local hear = U.Button(card, "Hear it", 100, 28, function() Sirr.Speech.Say(L.n) end)
     hear:SetPoint("BOTTOMLEFT", 12, 10)
     local trace = U.Button(card, "Trace it", 100, 28, function() Sirr.Book.Show("trace", L.c, 1) end)
     trace:SetPoint("LEFT", hear, "RIGHT", 8, 0)
-    return card
+    return card, math.ceil(y + hear:GetHeight() + 10)
 end
 
--- "The letters": a card for each letter the lesson teaches, three to a row. Returns the new y.
+-- "The letters": a card for each letter the lesson teaches, three to a row (a row as tall as its
+-- tallest card). Returns the new y.
 local function Sections(lesson, parent, y)
     local letters = {}
     for _, it in ipairs(lesson.items) do if IsLetter(it) then letters[#letters + 1] = it end end
@@ -160,12 +171,23 @@ local function Sections(lesson, parent, y)
     local head = U.Text(parent, 22, U.WINE)
     head:SetPoint("TOPLEFT", 0, -y)
     head:SetText("The letters")
-    y = y + 36
-    for i, it in ipairs(letters) do
-        local card = A.LetterCard(parent, A.LETTER[it.c], 310)
-        card:SetPoint("TOPLEFT", ((i - 1) % 3) * 322, -y - math.floor((i - 1) / 3) * (LETTER_CARD_H + 12))
+    y = y + U.Fit(head, 960) + 6
+    local row = {}
+    local function EndRow()
+        local h = 0
+        for _, c in ipairs(row) do h = math.max(h, c[2]) end
+        for _, c in ipairs(row) do c[1]:SetHeight(h) end
+        if #row > 0 then y = y + h + 12 end
+        row = {}
     end
-    return y + math.ceil(#letters / 3) * (LETTER_CARD_H + 12) + 10
+    for i, it in ipairs(letters) do
+        local card, h = A.LetterCard(parent, A.LETTER[it.c], 310)
+        card:SetPoint("TOPLEFT", ((i - 1) % 3) * 322, -y)
+        row[#row + 1] = { card, h }
+        if #row == 3 then EndRow() end
+    end
+    EndRow()
+    return y + 10
 end
 
 -- The big picture on the contracts page: the next lesson's letters (right to left), or, at the

@@ -67,7 +67,7 @@ D.letters = {
       forms = { "", "", "", "" } },
 }
 D.lessons = {
-    { id = "e1", u = 1, t = "Hello, how are you?", sub = "the first thirty seconds", letters = {  }, speak = true, who = "Mona",
+    { id = "e1", u = 1, t = "Hello, how are you?", plain = "Hello, how are you?", sub = "the first thirty seconds", letters = {  }, speak = true, who = "Mona",
       intro = { "Speaking contracts teach Egyptian Arabic: what people actually say in the street, on TV and in films, and the dialect most Arabic speakers understand. Each phrase also shows its formal written twin, the way it would be written in a book or said on the news.", "Learn each phrase as one piece, not word by word. Hear it, say it along with the voice, then say it alone. When someone asks a woman how she is, it's izzayyik; to a man, izzayyak." },
       items = {
         { k = "P", a = "أَهْلًا", s = "", t = "ahlan", m = "hi, welcome", id = "W:أَهْلًا" },
@@ -84,7 +84,7 @@ D.lessons = {
         { k = "D", sp = "b", a = "الحَمْدُ لِلّٰه.", s = " ", t = "il-ḥamdu lillāh.", m = "Good, thank God.", id = "W:الحَمْدُ لِلّٰه.", wt = { "", "" }, wta = { "الحَمْدُ", "لِلّٰه." } },
         { k = "D", sp = "a", a = "مَعَ السَّلَامَة!", s = " ", t = "maʿa s-salāma!", m = "Bye!", id = "W:مَعَ السَّلَامَة!", wt = { "", "" }, wta = { "مَعَ", "السَّلَامَة!" }, ps = " ", pa = "الحَمْدُ لِلّٰه.", pt = "il-ḥamdu lillāh.", pm = "Good, thank God." },
       } },
-    { id = "s1", u = 2, t = "Alif, bāʾ, tāʾ, thāʾ", sub = "    and short vowels", letters = { "ا", "ب", "ت", "ث" },
+    { id = "s1", u = 2, t = "Alif, bāʾ, tāʾ, thāʾ", plain = "Alif, bāʾ, tāʾ, thāʾ", sub = "    and short vowels", letters = { "ا", "ب", "ت", "ث" },
       intro = { "Four letters to start.    share one boat-shaped body; only the dots differ: one below, two above, three above. Alif is a straight stroke that never joins to the next letter.", "Short vowels are small marks: fatḥa  ba, kasra  bi, ḍamma  bu." },
       items = {
         { k = "L", c = "ا", id = "L:ا" },
@@ -95,7 +95,7 @@ D.lessons = {
         { k = "W", a = "بَاب", s = "", t = "bāb", m = "door", id = "W:بَاب", lt = { "", "", "" }, lta = { "ب", "ا", "ب" } },
         { k = "W", a = "ثَابِت", s = "", t = "thābit", m = "steady", id = "W:ثَابِت", lt = { "", "", "", "" }, lta = { "ث", "ا", "ب", "ت" } },
       } },
-    { id = "e2", u = 1, t = "Who you are", sub = "names and meeting people", letters = {  }, speak = true, who = "Mona",
+    { id = "e2", u = 1, t = "Who you are", plain = "Who you are", sub = "names and meeting people", letters = {  }, speak = true, who = "Mona",
       intro = { "Egyptian puts the question word at the end: ismik ʾēh? is literally \"your name what?\".", "Furṣa saʿīda (\"a happy chance\") is what you say when you meet someone; the answer is ana kamān, \"me too\"." },
       items = {
         { k = "P", a = "اِسْمِي رُوز", s = " ", t = "ismi Rōz", m = "my name is Rose", id = "W:اِسْمِي رُوز", wt = { "", "" }, wta = { "اِسْمِي", "رُوز" } },
@@ -113,7 +113,7 @@ D.lessons = {
         { k = "D", sp = "b", a = "بْرَافُو عَلِيكِي! فُرْصَة سَعِيدَة.", s = "   ", t = "brāvo ʿalēki! furṣa saʿīda.", m = "Well done! Nice to meet you.", id = "W:بْرَافُو عَلِيكِي! فُرْصَة سَعِيدَة.", wt = { "", "", "", "" }, wta = { "بْرَافُو", "عَلِيكِي!", "فُرْصَة", "سَعِيدَة." } },
         { k = "D", sp = "a", a = "أَنَا كَمَان.", s = " ", t = "ana kamān.", m = "Me too.", id = "W:أَنَا كَمَان.", wt = { "", "" }, wta = { "أَنَا", "كَمَان." }, ps = "   ", pa = "بْرَافُو عَلِيكِي! فُرْصَة سَعِيدَة.", pt = "brāvo ʿalēki! furṣa saʿīda.", pm = "Well done! Nice to meet you." },
       } },
-    { id = "s2", u = 2, t = "Nūn and yāʾ", sub = "  and long vowels", letters = { "ن", "ي" },
+    { id = "s2", u = 2, t = "Nūn and yāʾ", plain = "Nūn and yāʾ", sub = "  and long vowels", letters = { "ن", "ي" },
       intro = { " is a deeper bowl with one dot above.  has two dots below, and its tail curls back at the end of a word.", "Long vowels: fatḥa +  = ā, kasra +  = ī, ḍamma +  = ū. Hold them twice as long as the short ones." },
       items = {
         { k = "L", c = "ن", id = "L:ن" },
@@ -124,7 +124,7 @@ D.lessons = {
         { k = "W", a = "اِبْن", s = "", t = "ibn", m = "son", id = "W:اِبْن", lt = { "", "", "" }, lta = { "ا", "ب", "ن" } },
         { k = "W", a = "بَيْن", s = "", t = "bayn", m = "between", id = "W:بَيْن", lt = { "", "", "" }, lta = { "ب", "ي", "ن" } },
       } },
-    { id = "e3", u = 1, t = "Keep the talk going", sub = "the phrases that rescue you", letters = {  }, speak = true,
+    { id = "e3", u = 1, t = "Keep the talk going", plain = "Keep the talk going", sub = "the phrases that rescue you", letters = {  }, speak = true,
       intro = { "These are the most useful phrases in the course: they keep a conversation alive when you don't understand. Learn them until they come out without thinking.", "A woman says mish fahma (I don't understand) and mish ʿarfa (I don't know); a man says mish fāhim and mish ʿārif." },
       items = {
         { k = "P", a = "مِش فَاهْمَة", s = " ", t = "mish fahma", m = "I don't understand (a woman says)", id = "W:مِش فَاهْمَة", wt = { "", "" }, wta = { "مِش", "فَاهْمَة" }, f = " ", fa = "لَا أَفْهَمُ" },
@@ -138,7 +138,7 @@ D.lessons = {
         { k = "P", a = "مَاشِي", s = "", t = "māshi", m = "okay", id = "W:مَاشِي", f = "", fa = "حَسَنًا" },
         { k = "P", a = "شُوَيَّة شُوَيَّة", s = " ", t = "shwayya shwayya", m = "little by little", id = "W:شُوَيَّة شُوَيَّة", wt = { "", "" }, wta = { "شُوَيَّة", "شُوَيَّة" }, f = " ", fa = "شَيْئًا فَشَيْئًا" },
       } },
-    { id = "s3", u = 2, t = "Jīm, ḥāʾ, khāʾ", sub = "   throat sounds", letters = { "ج", "ح", "خ" },
+    { id = "s3", u = 2, t = "Jīm, ḥāʾ, khāʾ", plain = "Jīm, ḥāʾ, khāʾ", sub = "   throat sounds", letters = { "ج", "ح", "خ" },
       intro = { "One body, three letters, and again the dot decides:  has a dot inside,  none,  a dot above.", " and  are the first sounds English doesn't have.  is a tight, breathy h;  is a rough scrape. Use the Hear buttons and copy them out loud." },
       items = {
         { k = "L", c = "ج", id = "L:ج" },
@@ -149,7 +149,7 @@ D.lessons = {
         { k = "W", a = "حُبّ", s = "", t = "ḥubb", m = "love", id = "W:حُبّ", lt = { "", "" }, lta = { "ح", "ب" } },
         { k = "W", a = "جَيْب", s = "", t = "jayb", m = "pocket", id = "W:جَيْب", lt = { "", "", "" }, lta = { "ج", "ي", "ب" } },
       } },
-    { id = "e4", u = 1, t = "Please, thanks, sorry", sub = "manners", letters = {  }, speak = true,
+    { id = "e4", u = 1, t = "Please, thanks, sorry", plain = "Please, thanks, sorry", sub = "manners", letters = {  }, speak = true,
       intro = { "Law samaḥt (\"if you allow\") is please and excuse me in one; to a woman it's law samaḥti.", "Maʿlesh is one of the most-used Egyptian words: never mind, it's okay, sorry about that." },
       items = {
         { k = "P", a = "لَوْ سَمَحْت", s = " ", t = "law samaḥt", m = "please, excuse me (to a man)", id = "W:لَوْ سَمَحْت", wt = { "", "" }, wta = { "لَوْ", "سَمَحْت" }, f = " ", fa = "مِنْ فَضْلِكَ" },
@@ -162,7 +162,7 @@ D.lessons = {
         { k = "P", a = "اِتْفَضَّل", s = "", t = "itfaḍḍal", m = "go ahead, here you are (to a man)", id = "W:اِتْفَضَّل", f = "", fa = "تَفَضَّلْ" },
         { k = "P", a = "اِتْفَضَّلِي", s = "", t = "itfaḍḍali", m = "go ahead, here you are (to a woman)", id = "W:اِتْفَضَّلِي", f = "", fa = "تَفَضَّلِي" },
       } },
-    { id = "s4", u = 2, t = "Dāl, dhāl, rāʾ, zāy", sub = "    the small non-joiners", letters = { "د", "ذ", "ر", "ز" },
+    { id = "s4", u = 2, t = "Dāl, dhāl, rāʾ, zāy", plain = "Dāl, dhāl, rāʾ, zāy", sub = "    the small non-joiners", letters = { "د", "ذ", "ر", "ز" },
       intro = { "Four short letters that never join forward, which leaves little gaps inside words.  and  sit on the line;  and  dip below it. The dotted one of each pair is the second sound." },
       items = {
         { k = "L", c = "د", id = "L:د" },
@@ -175,7 +175,7 @@ D.lessons = {
         { k = "W", a = "زَيْت", s = "", t = "zayt", m = "oil", id = "W:زَيْت", lt = { "", "", "" }, lta = { "ز", "ي", "ت" } },
         { k = "W", a = "بَرْد", s = "", t = "bard", m = "cold", id = "W:بَرْد", lt = { "", "", "" }, lta = { "ب", "ر", "د" } },
       } },
-    { id = "e5", u = 1, t = "Numbers 1 to 10", sub = "for prices, times and counting", letters = {  }, speak = true,
+    { id = "e5", u = 1, t = "Numbers 1 to 10", plain = "Numbers 1 to 10", sub = "for prices, times and counting", letters = {  }, speak = true,
       intro = { "Mostly the same as the written numbers, but Egyptian says t where the formal language has th: talāta, not thalātha.", "Digits as they're written in Egypt:          " },
       items = {
         { k = "P", a = "وَاحِد", s = "", t = "wāḥid", m = "one · ١", id = "W:وَاحِد" },
@@ -189,7 +189,7 @@ D.lessons = {
         { k = "P", a = "تِسْعَة", s = "", t = "tisʿa", m = "nine · ٩", id = "W:تِسْعَة" },
         { k = "P", a = "عَشَرَة", s = "", t = "ʿashara", m = "ten · ١٠", id = "W:عَشَرَة" },
       } },
-    { id = "s5", u = 2, t = "Sīn, shīn, ṣād, ḍād", sub = "   ", letters = { "س", "ش", "ص", "ض" },
+    { id = "s5", u = 2, t = "Sīn, shīn, ṣād, ḍād", plain = "Sīn, shīn, ṣād, ḍād", sub = "   ", letters = { "س", "ش", "ص", "ض" },
       intro = { " is three little teeth;  adds three dots.  and  swap the teeth for a loop and are the heavy partners: say them with the back of the tongue raised, and the vowels next to them go darker." },
       items = {
         { k = "L", c = "س", id = "L:س" },
@@ -202,7 +202,7 @@ D.lessons = {
         { k = "W", a = "دَرْس", s = "", t = "dars", m = "lesson", id = "W:دَرْس", lt = { "", "", "" }, lta = { "د", "ر", "س" } },
         { k = "W", a = "سَبْت", s = "", t = "sabt", m = "Saturday", id = "W:سَبْت", lt = { "", "", "" }, lta = { "س", "ب", "ت" } },
       } },
-    { id = "e6", u = 1, t = "At the café", sub = "ordering, paying", letters = {  }, speak = true, who = "Karim",
+    { id = "e6", u = 1, t = "At the café", plain = "At the café", sub = "ordering, paying", letters = {  }, speak = true, who = "Karim",
       intro = { "In Egypt  is said as a little catch, so qahwa (coffee) comes out ʾahwa. You'll hear this in every word with ", "Two everyday words differ from the written language: ʿēsh is bread (literally \"life\") and laban is milk." },
       items = {
         { k = "P", a = "عَايْزَة قَهْوَة، لَوْ سَمَحْت", s = "   ", t = "ʿayza ʾahwa, law samaḥt", m = "I'd like a coffee, please (a woman says)", id = "W:عَايْزَة قَهْوَة، لَوْ سَمَحْت", wt = { "", "", "", "" }, wta = { "عَايْزَة", "قَهْوَة،", "لَوْ", "سَمَحْت" }, f = "   ", fa = "أُرِيدُ قَهْوَةً، مِنْ فَضْلِكَ", v = "عَايْزَة أَهْوَة، لَوْ سَمَحْت" },
@@ -219,7 +219,7 @@ D.lessons = {
         { k = "D", sp = "b", a = "حَاضِر.", s = "", t = "ḥāḍir.", m = "Right away.", id = "W:حَاضِر." },
         { k = "D", sp = "a", a = "مُتْشَكِّرَة!", s = "", t = "mutshakkira!", m = "Thank you!", id = "W:مُتْشَكِّرَة!", ps = "", pa = "حَاضِر.", pt = "ḥāḍir.", pm = "Right away." },
       } },
-    { id = "s6", u = 2, t = "Ṭāʾ, ẓāʾ, ʿayn, ghayn", sub = "   ", letters = { "ط", "ظ", "ع", "غ" },
+    { id = "s6", u = 2, t = "Ṭāʾ, ẓāʾ, ʿayn, ghayn", plain = "Ṭāʾ, ẓāʾ, ʿayn, ghayn", sub = "   ", letters = { "ط", "ظ", "ع", "غ" },
       intro = { " and  are the loop with a tall stick.  and  change shape the most: an open hook alone, a closed little triangle in the middle of a word.", " is the famous hard one. Don't worry if it sounds odd at first; it gets easier with practice." },
       items = {
         { k = "L", c = "ط", id = "L:ط" },
@@ -232,7 +232,7 @@ D.lessons = {
         { k = "W", a = "صَغِير", s = "", t = "ṣaghīr", m = "small", id = "W:صَغِير", lt = { "", "", "", "" }, lta = { "ص", "غ", "ي", "ر" } },
         { k = "W", a = "بَعِيد", s = "", t = "baʿīd", m = "far", id = "W:بَعِيد", lt = { "", "", "", "" }, lta = { "ب", "ع", "ي", "د" } },
       } },
-    { id = "e7", u = 1, t = "Want, like, have", sub = "frames you can fill", letters = {  }, speak = true,
+    { id = "e7", u = 1, t = "Want, like, have", plain = "Want, like, have", sub = "frames you can fill", letters = {  }, speak = true,
       intro = { "Each of these is a frame: swap the last word and you have a new sentence. ʿandi su'āl, I have a question; ʿandi wilād, I have children.", "To say \"not\", Egyptian wraps the word: ma...sh. baḥibb, I like; mabaḥibbish, I don't like." },
       items = {
         { k = "P", a = "أَنَا عَايْزَة أَنَام", s = "  ", t = "ana ʿayza anām", m = "I want to sleep (a woman says)", id = "W:أَنَا عَايْزَة أَنَام", wt = { "", "", "" }, wta = { "أَنَا", "عَايْزَة", "أَنَام" }, f = "  ", fa = "أُرِيدُ أَنْ أَنَامَ" },
@@ -243,7 +243,7 @@ D.lessons = {
         { k = "P", a = "فِيه مَيَّة؟", s = " ", t = "fī mayya?", m = "is there any water?", id = "W:فِيه مَيَّة؟", wt = { "", "" }, wta = { "فِيه", "مَيَّة؟" }, f = "  ", fa = "هَلْ يُوجَدُ مَاءٌ؟" },
         { k = "P", a = "مِش مُشْكِلَة", s = " ", t = "mish mushkila", m = "no problem", id = "W:مِش مُشْكِلَة", wt = { "", "" }, wta = { "مِش", "مُشْكِلَة" }, f = " ", fa = "لَا مُشْكِلَةَ" },
       } },
-    { id = "s7", u = 2, t = "Fāʾ, qāf, kāf, lām", sub = "   ", letters = { "ف", "ق", "ك", "ل" },
+    { id = "s7", u = 2, t = "Fāʾ, qāf, kāf, lām", plain = "Fāʾ, qāf, kāf, lām", sub = "   ", letters = { "ف", "ق", "ك", "ل" },
       intro = { " has one dot,  two dots and a deeper tail.  carries a small mark inside when it stands alone or ends a word.  is a tall hook." },
       items = {
         { k = "L", c = "ف", id = "L:ف" },
@@ -256,7 +256,7 @@ D.lessons = {
         { k = "W", a = "لَيْل", s = "", t = "layl", m = "night", id = "W:لَيْل", lt = { "", "", "" }, lta = { "ل", "ي", "ل" } },
         { k = "W", a = "فِيل", s = "", t = "fīl", m = "elephant", id = "W:فِيل", lt = { "", "", "" }, lta = { "ف", "ي", "ل" } },
       } },
-    { id = "e8", u = 1, t = "Asking questions", sub = "what, who, where", letters = {  }, speak = true,
+    { id = "e8", u = 1, t = "Asking questions", plain = "Asking questions", sub = "what, who, where", letters = {  }, speak = true,
       intro = { "The question word usually goes where the answer would be, often at the end: inti rayḥa fēn? is \"you going where?\"." },
       items = {
         { k = "P", a = "إِيه؟", s = "", t = "ʾēh?", m = "what?", id = "W:إِيه؟", f = "", fa = "مَاذَا؟" },
@@ -269,7 +269,7 @@ D.lessons = {
         { k = "P", a = "فِين الحَمَّام؟", s = " ", t = "fēn il-ḥammām?", m = "where's the bathroom?", id = "W:فِين الحَمَّام؟", wt = { "", "" }, wta = { "فِين", "الحَمَّام؟" }, f = " ", fa = "أَيْنَ الحَمَّامُ؟" },
         { k = "P", a = "إِنْتِي رَايْحَة فِين؟", s = "  ", t = "inti rayḥa fēn?", m = "where are you going? (to a woman)", id = "W:إِنْتِي رَايْحَة فِين؟", wt = { "", "", "" }, wta = { "إِنْتِي", "رَايْحَة", "فِين؟" }, f = "   ", fa = "إِلَى أَيْنَ أَنْتِ ذَاهِبَةٌ؟" },
       } },
-    { id = "s8", u = 2, t = "Mīm, hāʾ, wāw, plus  and ", sub = "the last letters", letters = { "م", "ه", "و" },
+    { id = "s8", u = 2, t = "Mīm, hāʾ, wāw, plus  and ", plain = "Mīm, hāʾ, wāw, plus tāʾ marbūṭa and hamza", sub = "the last letters", letters = { "م", "ه", "و" },
       intro = { " is a small loop that hangs a tail at the end of a word.  changes the most of all:      never joins forward.", "Two extras:  (tāʾ marbūṭa) only ends words, often feminine ones, and sounds like a soft \"-a\".  (hamza) is the catch in \"uh-oh\"; it can sit on a seat:    " },
       items = {
         { k = "L", c = "م", id = "L:م" },
@@ -282,7 +282,7 @@ D.lessons = {
         { k = "W", a = "مَدْرَسَة", s = "", t = "madrasa", m = "school", id = "W:مَدْرَسَة", lt = { "", "", "", "", "" }, lta = { "م", "د", "ر", "س", "ة" } },
         { k = "W", a = "شَمْس", s = "", t = "shams", m = "sun", id = "W:شَمْس", lt = { "", "", "" }, lta = { "ش", "م", "س" } },
       } },
-    { id = "e9", u = 1, t = "Finding your way", sub = "left, right, straight on", letters = {  }, speak = true, who = "a passer-by",
+    { id = "e9", u = 1, t = "Finding your way", plain = "Finding your way", sub = "left, right, straight on", letters = {  }, speak = true, who = "a passer-by",
       intro = { "Careful with left: in Egypt it's shimāl, but in the written language shimāl means north and left is yasār." },
       items = {
         { k = "P", a = "عَلَى طُول", s = " ", t = "ʿala ṭūl", m = "straight on", id = "W:عَلَى طُول", wt = { "", "" }, wta = { "عَلَى", "طُول" }, f = " ", fa = "إِلَى الأَمَامِ" },
@@ -299,7 +299,7 @@ D.lessons = {
         { k = "D", sp = "b", a = "أَيْوَه، قُرَيِّب أَوِي.", s = "  ", t = "aywa, ʾurayyib ʾawi.", m = "Yes, really close.", id = "W:أَيْوَه، قُرَيِّب أَوِي.", wt = { "", "", "" }, wta = { "أَيْوَه،", "قُرَيِّب", "أَوِي." }, v = "أَيْوَه، أُرَيِّب أَوِي." },
         { k = "D", sp = "a", a = "مُتْشَكِّرَة!", s = "", t = "mutshakkira!", m = "Thank you!", id = "W:مُتْشَكِّرَة!", ps = "  ", pa = "أَيْوَه، أُرَيِّب أَوِي.", pt = "aywa, ʾurayyib ʾawi.", pm = "Yes, really close." },
       } },
-    { id = "s9", u = 2, t = "Marks and rules", sub = "sukūn, shadda, tanwīn, al-", letters = {  },
+    { id = "s9", u = 2, t = "Marks and rules", plain = "Marks and rules", sub = "sukūn, shadda, tanwīn, al-", letters = {  },
       intro = { "Sukūn  means no vowel. Shadda  doubles a letter. Tanwīn    adds -an, -in, -un.", " means \"the\". Before a sun letter (t th d dh r z s sh ṣ ḍ ṭ ẓ l n) the l disappears and the next letter doubles: ash-shams. Before a moon letter it stays: al-qamar. And  +  fuse into " },
       items = {
         { k = "W", a = "الشَّمْس", s = "", t = "ash-shams", m = "the sun", id = "W:الشَّمْس", lt = { "", "", "", "", "" }, lta = { "ا", "ل", "ش", "م", "س" } },
@@ -309,7 +309,7 @@ D.lessons = {
         { k = "W", a = "شُكْرًا", s = "", t = "shukran", m = "thank you", id = "W:شُكْرًا", lt = { "", "", "", "" }, lta = { "ش", "ك", "ر", "ا" } },
         { k = "W", a = "أَهْلًا", s = "", t = "ahlan", m = "welcome, hi", id = "W:أَهْلًا", lt = { "", "", "", "" }, lta = { "أ", "ه", "ل", "ا" } },
       } },
-    { id = "e10", u = 1, t = "Today, tomorrow, now", sub = "time words", letters = {  }, speak = true,
+    { id = "e10", u = 1, t = "Today, tomorrow, now", plain = "Today, tomorrow, now", sub = "time words", letters = {  }, speak = true,
       intro = { "Innahārda (today) is \"the day, this one\". In shāʾ allāh, God willing, comes after almost any plan." },
       items = {
         { k = "P", a = "النَّهَارْدَه", s = "", t = "innahārda", m = "today", id = "W:النَّهَارْدَه", f = "", fa = "اليَوْمَ" },
@@ -320,7 +320,7 @@ D.lessons = {
         { k = "P", a = "السَّاعَة كَام؟", s = " ", t = "is-sāʿa kām?", m = "what time is it?", id = "W:السَّاعَة كَام؟", wt = { "", "" }, wta = { "السَّاعَة", "كَام؟" }, f = " ", fa = "كَمِ السَّاعَةُ؟" },
         { k = "P", a = "إِنْ شَاء الله", s = "  ", t = "in shāʾ allāh", m = "God willing (hopefully)", id = "W:إِنْ شَاء الله", wt = { "", "", "" }, wta = { "إِنْ", "شَاء", "الله" } },
       } },
-    { id = "g1", u = 3, t = "I, you, she", sub = "pronouns and gender", letters = {  },
+    { id = "g1", u = 3, t = "I, you, she", plain = "I, you, she", sub = "pronouns and gender", letters = {  },
       intro = { "Arabic splits \"you\" by gender: anta to a man, anti to a woman. When people talk to you they'll use anti, and later the verbs and adjectives aimed at you change too." },
       items = {
         { k = "W", a = "أَنَا", s = "", t = "anā", m = "I", id = "W:أَنَا", lt = { "", "", "" }, lta = { "أ", "ن", "ا" } },
@@ -331,7 +331,7 @@ D.lessons = {
         { k = "W", a = "نَحْنُ", s = "", t = "naḥnu", m = "we", id = "W:نَحْنُ", lt = { "", "", "" }, lta = { "ن", "ح", "ن" } },
         { k = "W", a = "هُمْ", s = "", t = "hum", m = "they", id = "W:هُمْ", lt = { "", "" }, lta = { "ه", "م" } },
       } },
-    { id = "e11", u = 1, t = "I play, I'll play", sub = "present and future", letters = {  }, speak = true,
+    { id = "e11", u = 1, t = "I play, I'll play", plain = "I play, I'll play", sub = "present and future", letters = {  }, speak = true,
       intro = { "Egyptian puts b- in front of a verb for now or usually: balʿab, I play. Swap b- for ha- and it's the future: halʿab, I'll play.", "Asking a woman adds -i at the end: bitilʿabi, do you play?" },
       items = {
         { k = "P", a = "بَلْعَب كُلّ يُوم", s = "  ", t = "balʿab kull yōm", m = "I play every day", id = "W:بَلْعَب كُلّ يُوم", wt = { "", "", "" }, wta = { "بَلْعَب", "كُلّ", "يُوم" }, f = "  ", fa = "أَلْعَبُ كُلَّ يَوْمٍ" },
@@ -341,7 +341,7 @@ D.lessons = {
         { k = "P", a = "هَلْعَب بُكْرَة", s = " ", t = "halʿab bukra", m = "I'll play tomorrow", id = "W:هَلْعَب بُكْرَة", wt = { "", "" }, wta = { "هَلْعَب", "بُكْرَة" }, f = " ", fa = "سَأَلْعَبُ غَدًا" },
         { k = "P", a = "مَبَلْعَبْش", s = "", t = "mabalʿabsh", m = "I don't play", id = "W:مَبَلْعَبْش", f = " ", fa = "لَا أَلْعَبُ" },
       } },
-    { id = "g2", u = 3, t = "No word for \"is\"", sub = "your first sentences", letters = {  },
+    { id = "g2", u = 3, t = "No word for \"is\"", plain = "No word for \"is\"", sub = "your first sentences", letters = {  },
       intro = { "In the present, Arabic has no am, is or are. Put the two parts side by side:   is literally \"I Rose\", meaning I'm Rose.", "\"The\" on the first word and none on the second makes a sentence:   the house is big." },
       items = {
         { k = "W", a = "أَنَا رُوز", s = " ", t = "anā Rōz", m = "I'm Rose", id = "W:أَنَا رُوز", wt = { "", "" }, wta = { "أَنَا", "رُوز" } },
@@ -350,7 +350,7 @@ D.lessons = {
         { k = "W", a = "الشَّايُ سَاخِن", s = " ", t = "ash-shāyu sākhin", m = "the tea is hot", id = "W:الشَّايُ سَاخِن", wt = { "", "" }, wta = { "الشَّايُ", "سَاخِن" } },
         { k = "W", a = "أَنَا طَالِبَة", s = " ", t = "anā ṭāliba", m = "I'm a student (woman)", id = "W:أَنَا طَالِبَة", wt = { "", "" }, wta = { "أَنَا", "طَالِبَة" } },
       } },
-    { id = "e12", u = 1, t = "What did you do?", sub = "the past", letters = {  }, speak = true,
+    { id = "e12", u = 1, t = "What did you do?", plain = "What did you do?", sub = "the past", letters = {  }, speak = true,
       intro = { "The past has no b-: ruḥt, I went; shuft, I saw. Ma...sh makes it \"didn't\": maruḥtish, I didn't go.", "ʿAmalti ʾēh innahārda? is the everyday \"what did you do today?\", with -ti for a woman." },
       items = {
         { k = "P", a = "رُحْت", s = "", t = "ruḥt", m = "I went", id = "W:رُحْت", f = "", fa = "ذَهَبْتُ" },
@@ -360,7 +360,7 @@ D.lessons = {
         { k = "P", a = "عَمَلْتِي إِيه النَّهَارْدَه؟", s = "  ", t = "ʿamalti ʾēh innahārda?", m = "what did you do today? (to a woman)", id = "W:عَمَلْتِي إِيه النَّهَارْدَه؟", wt = { "", "", "" }, wta = { "عَمَلْتِي", "إِيه", "النَّهَارْدَه؟" }, f = "  ", fa = "مَاذَا فَعَلْتِ اليَوْمَ؟" },
         { k = "P", a = "مَرُحْتِش", s = "", t = "maruḥtish", m = "I didn't go", id = "W:مَرُحْتِش", f = " ", fa = "لَمْ أَذْهَبْ" },
       } },
-    { id = "g3", u = 3, t = "Matching gender", sub = "adding ", letters = {  },
+    { id = "g3", u = 3, t = "Matching gender", plain = "Matching gender", sub = "adding ", letters = {  },
       intro = { "Most feminine words end in  Adjectives match the person they describe: you say   a man says  " },
       items = {
         { k = "W", a = "سَعِيد", s = "", t = "saʿīd", m = "happy (man)", id = "W:سَعِيد", lt = { "", "", "", "" }, lta = { "س", "ع", "ي", "د" } },
@@ -371,7 +371,7 @@ D.lessons = {
         { k = "W", a = "أَنَا سَعِيدَة", s = " ", t = "anā saʿīda", m = "I'm happy (said by a woman)", id = "W:أَنَا سَعِيدَة", wt = { "", "" }, wta = { "أَنَا", "سَعِيدَة" } },
         { k = "W", a = "هُوَ طَالِب", s = " ", t = "huwa ṭālib", m = "he is a student", id = "W:هُوَ طَالِب", wt = { "", "" }, wta = { "هُوَ", "طَالِب" } },
       } },
-    { id = "e13", u = 1, t = "How you feel", sub = "tired, happy, hungry", letters = {  }, speak = true,
+    { id = "e13", u = 1, t = "How you feel", plain = "How you feel", sub = "tired, happy, hungry", letters = {  }, speak = true,
       intro = { "Feelings change with who's talking: a woman says taʿbāna (tired), a man taʿbān. The ones here are your forms." },
       items = {
         { k = "P", a = "أَنَا تَعْبَانَة", s = " ", t = "ana taʿbāna", m = "I'm tired (a woman says)", id = "W:أَنَا تَعْبَانَة", wt = { "", "" }, wta = { "أَنَا", "تَعْبَانَة" }, f = " ", fa = "أَنَا مُتْعَبَةٌ" },
@@ -381,7 +381,7 @@ D.lessons = {
         { k = "P", a = "حِلْو أَوِي", s = " ", t = "ḥilw ʾawi", m = "really nice", id = "W:حِلْو أَوِي", wt = { "", "" }, wta = { "حِلْو", "أَوِي" }, f = " ", fa = "جَمِيلٌ جِدًّا" },
         { k = "P", a = "وَحَشْتِينِي", s = "", t = "waḥashtīni", m = "I missed you (to a woman)", id = "W:وَحَشْتِينِي", f = " ", fa = "اِشْتَقْتُ إِلَيْكِ" },
       } },
-    { id = "g4", u = 3, t = "This, that and adjectives", sub = "word order", letters = {  },
+    { id = "g4", u = 3, t = "This, that and adjectives", plain = "This, that and adjectives", sub = "word order", letters = {  },
       intro = { "Adjectives come after the noun and copy its \"the\":   a big house,   the big house.", " (this, masc.) and  (this, fem.) before a noun without  make a sentence: \"this is a ...\"." },
       items = {
         { k = "W", a = "هٰذَا", s = "", t = "hādhā", m = "this (masc.)", id = "W:هٰذَا", lt = { "", "", "" }, lta = { "ه", "ذ", "ا" } },
@@ -392,7 +392,7 @@ D.lessons = {
         { k = "W", a = "البَيْتُ الكَبِير", s = " ", t = "al-baytu l-kabīr", m = "the big house", id = "W:البَيْتُ الكَبِير", wt = { "", "" }, wta = { "البَيْتُ", "الكَبِير" } },
         { k = "W", a = "هٰذِهِ وَرْدَةٌ جَمِيلَة", s = "  ", t = "hādhihi wardatun jamīla", m = "this is a beautiful rose", id = "W:هٰذِهِ وَرْدَةٌ جَمِيلَة", wt = { "", "", "" }, wta = { "هٰذِهِ", "وَرْدَةٌ", "جَمِيلَة" } },
       } },
-    { id = "e14", u = 1, t = "Playing together", sub = "chat for your guild", letters = {  }, speak = true, who = "Ahmed",
+    { id = "e14", u = 1, t = "Playing together", plain = "Playing together", sub = "chat for your guild", letters = {  }, speak = true, who = "Ahmed",
       intro = { "Yalla is the word you'll hear most: come on, let's go, hurry up. Khalāṣ means done, that's it, enough.", "Ahmed is a made-up guildmate. Talking to a man it's istanna (wait); to a woman, istanni." },
       items = {
         { k = "P", a = "يَلَّا", s = "", t = "yalla", m = "come on, let's go", id = "W:يَلَّا", f = "", fa = "هَيَّا" },
@@ -408,7 +408,7 @@ D.lessons = {
         { k = "D", sp = "a", a = "خَلَاص، يَلَّا بِينَا!", s = "  ", t = "khalāṣ, yalla bīna!", m = "Done, let's go!", id = "W:خَلَاص، يَلَّا بِينَا!", wt = { "", "", "" }, wta = { "خَلَاص،", "يَلَّا", "بِينَا!" }, ps = "", pa = "مَاشِي.", pt = "māshi.", pm = "Okay." },
         { k = "D", sp = "b", a = "جَامِد!", s = "", t = "gāmid!", m = "Awesome!", id = "W:جَامِد!" },
       } },
-    { id = "g5", u = 3, t = "My, your, her", sub = "possessive endings", letters = {  },
+    { id = "g5", u = 3, t = "My, your, her", plain = "My, your, her", sub = "possessive endings", letters = {  },
       intro = { "Ownership is an ending glued onto the noun. When the noun ends in  the  turns into  first: sayyāra becomes sayyāratī, my car." },
       items = {
         { k = "W", a = "كِتَابِي", s = "", t = "kitābī", m = "my book", id = "W:كِتَابِي", lt = { "", "", "", "", "" }, lta = { "ك", "ت", "ا", "ب", "ي" } },
@@ -419,7 +419,7 @@ D.lessons = {
         { k = "W", a = "كِتَابُنَا", s = "", t = "kitābunā", m = "our book", id = "W:كِتَابُنَا", lt = { "", "", "", "", "", "" }, lta = { "ك", "ت", "ا", "ب", "ن", "ا" } },
         { k = "W", a = "سَيَّارَتِي", s = "", t = "sayyāratī", m = "my car", id = "W:سَيَّارَتِي", lt = { "", "", "", "", "", "" }, lta = { "س", "ي", "ا", "ر", "ت", "ي" } },
       } },
-    { id = "g6", u = 3, t = "Asking questions", sub = "what, who, where", letters = {  },
+    { id = "g6", u = 3, t = "Asking questions", plain = "Asking questions", sub = "what, who, where", letters = {  },
       intro = { "Question words go first.  turns any sentence into a yes/no question." },
       items = {
         { k = "W", a = "مَا", s = "", t = "mā", m = "what", id = "W:مَا", lt = { "", "" }, lta = { "م", "ا" } },
@@ -432,7 +432,7 @@ D.lessons = {
         { k = "W", a = "مَا اسْمُكِ؟", s = " ", t = "mā smuki?", m = "what's your name? (to a woman)", id = "W:مَا اسْمُكِ؟", wt = { "", "" }, wta = { "مَا", "اسْمُكِ؟" } },
         { k = "W", a = "أَيْنَ البَيْت؟", s = " ", t = "ayna l-bayt?", m = "where is the house?", id = "W:أَيْنَ البَيْت؟", wt = { "", "" }, wta = { "أَيْنَ", "البَيْت؟" } },
       } },
-    { id = "g7", u = 3, t = "Roots: the secret key", sub = "one root, many words", letters = {  },
+    { id = "g7", u = 3, t = "Roots: the secret key", plain = "Roots: the secret key", sub = "one root, many words", letters = {  },
       intro = { "Most words grow from a three-letter root.    carries the idea of writing; patterns wrapped around it give writer, book, office, library. Learn to spot the root and you can guess words you've never seen." },
       items = {
         { k = "W", a = "كَتَبَ", s = "", t = "kataba", m = "he wrote", id = "W:كَتَبَ", lt = { "", "", "" }, lta = { "ك", "ت", "ب" } },
@@ -442,7 +442,7 @@ D.lessons = {
         { k = "W", a = "مَكْتَبَة", s = "", t = "maktaba", m = "library, bookshop", id = "W:مَكْتَبَة", lt = { "", "", "", "", "" }, lta = { "م", "ك", "ت", "ب", "ة" } },
         { k = "W", a = "مَكْتُوب", s = "", t = "maktūb", m = "written", id = "W:مَكْتُوب", lt = { "", "", "", "", "" }, lta = { "م", "ك", "ت", "و", "ب" } },
       } },
-    { id = "g8", u = 3, t = "Present tense", sub = "I write, you write", letters = {  },
+    { id = "g8", u = 3, t = "Present tense", plain = "Present tense", sub = "I write, you write", letters = {  },
       intro = { "Present verbs add a prefix: a- (I), ta- (you, she), ya- (he), na- (we). Talking to a woman adds -īna at the end: taktubīna. Put  in front to say \"don't\"." },
       items = {
         { k = "W", a = "أَكْتُبُ", s = "", t = "aktubu", m = "I write", id = "W:أَكْتُبُ", lt = { "", "", "", "" }, lta = { "أ", "ك", "ت", "ب" } },
@@ -454,7 +454,7 @@ D.lessons = {
         { k = "W", a = "أَقْرَأُ", s = "", t = "aqraʾu", m = "I read", id = "W:أَقْرَأُ", lt = { "", "", "", "" }, lta = { "أ", "ق", "ر", "أ" } },
         { k = "W", a = "لَا أَعْرِف", s = " ", t = "lā aʿrif", m = "I don't know", id = "W:لَا أَعْرِف", wt = { "", "" }, wta = { "لَا", "أَعْرِف" } },
       } },
-    { id = "g9", u = 3, t = "Past tense", sub = "I wrote, she went", letters = {  },
+    { id = "g9", u = 3, t = "Past tense", plain = "Past tense", sub = "I wrote, she went", letters = {  },
       intro = { "Past verbs add endings instead: -tu (I), -ta (you, man), -ti (you, woman), -at (she). To say \"didn't\", use  with the present form." },
       items = {
         { k = "W", a = "كَتَبْتُ", s = "", t = "katabtu", m = "I wrote", id = "W:كَتَبْتُ", lt = { "", "", "", "" }, lta = { "ك", "ت", "ب", "ت" } },
@@ -464,7 +464,7 @@ D.lessons = {
         { k = "W", a = "لَعِبْتُ", s = "", t = "laʿibtu", m = "I played", id = "W:لَعِبْتُ", lt = { "", "", "", "" }, lta = { "ل", "ع", "ب", "ت" } },
         { k = "W", a = "لَمْ أَذْهَبْ", s = " ", t = "lam adhhab", m = "I didn't go", id = "W:لَمْ أَذْهَبْ", wt = { "", "" }, wta = { "لَمْ", "أَذْهَبْ" } },
       } },
-    { id = "v9", u = 3, t = "Adventurer's kit", sub = "daggers, shadows, gold", letters = {  },
+    { id = "v9", u = 3, t = "Adventurer's kit", plain = "Adventurer's kit", sub = "daggers, shadows, gold", letters = {  },
       intro = { "Words for the world you already play in. A thief who's a woman is liṣṣa; with two daggers you're bi-khanjarayn (the -ayn ending means \"two\")." },
       items = {
         { k = "W", a = "خَنْجَر", s = "", t = "khanjar", m = "dagger", id = "W:خَنْجَر", lt = { "", "", "", "" }, lta = { "خ", "ن", "ج", "ر" } },

@@ -33,9 +33,23 @@ AR_CHAR = re.compile("[" + ARABIC + "]")
 # A run of Arabic: Arabic words (with their marks and punctuation) and the spaces between them.
 AR_RUN = re.compile("[" + ARABIC + "](?:[" + ARABIC + r"!?.,:]|\s(?=[" + ARABIC + "]))*[!?.]?")
 HARAKAT = re.compile("[\u064B-\u065F\u0670]")
-# Latin text and the transliteration letters (ā, ḥ, ṣ, ʿ, ʾ ...), kept in every Sirr font.
+# Latin text, the transliteration letters (ā, ḥ, ṣ, ʿ, ʾ ...) and the Arabic digits (٠-٩, which
+# stand alone and run left to right, so they need no baking), kept in every Sirr font.
 LATIN = set(range(0x20, 0x7F)) | set(range(0xA0, 0x180)) | {0x2BE, 0x2BF, 0x1E0C, 0x1E0D, 0x1E24, 0x1E25,
-        0x1E62, 0x1E63, 0x1E6C, 0x1E6D, 0x1E92, 0x1E93, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026, 0x00B7}
+        0x1E62, 0x1E63, 0x1E6C, 0x1E6D, 0x1E92, 0x1E93, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026, 0x00B7} \
+    | set(range(0x660, 0x66A))
+
+
+def plain(text):
+    """A title without Arabic script, for outside the book (the game's own font): each Arabic letter
+    standing alone becomes its name ("ة" -> "tāʾ marbūṭa"), any other Arabic word is left out."""
+    names = {c: name for c, _n, name, *_ in LETTERS}
+    names.update({c: name for c, name, *_ in EXTRA})
+
+    def one(m):
+        words = [names.get(bare(w)) for w in m.group(0).split()]
+        return " ".join(w for w in words if w)
+    return re.sub(r"\s+", " ", AR_RUN.sub(one, text)).strip()
 
 
 def bare(s):
@@ -131,7 +145,7 @@ def build():
                 it["ps"], it["pa"], it["pt"], it["pm"] = prev["s"], prev.get("v") or prev["a"], prev["t"], prev["m"]
             prev = it
             items.append(it)
-        lessons.append(dict(id=L["id"], u=L["u"], t=bk.show(L["t"]), sub=bk.show(L["sub"]), who=L.get("who"),
+        lessons.append(dict(id=L["id"], u=L["u"], t=bk.show(L["t"]), plain=plain(L["t"]), sub=bk.show(L["sub"]), who=L.get("who"),
                             speak=L["u"] == 0, intro=[bk.show(p) for p in L["intro"]],
                             letters=list(L.get("letters", "")), items=items))
     # every letter alone, for answer tiles and anywhere a letter stands by itself
@@ -175,8 +189,8 @@ def write_lua(bk, letters, lessons, codes):
     out.append("}")
     out.append("D.lessons = {")
     for L in lessons:
-        out.append("    { id = %s, u = %d, t = %s, sub = %s, letters = { %s }%s%s," % (
-            lua_str(L["id"]), L["u"] + 1, S(L["t"]), S(L["sub"]), ", ".join(lua_str(c) for c in L["letters"]),
+        out.append("    { id = %s, u = %d, t = %s, plain = %s, sub = %s, letters = { %s }%s%s," % (
+            lua_str(L["id"]), L["u"] + 1, S(L["t"]), lua_str(L["plain"]), S(L["sub"]), ", ".join(lua_str(c) for c in L["letters"]),
             ", speak = true" if L["speak"] else "", (", who = " + lua_str(L["who"])) if L["who"] else ""))
         out.append("      intro = { %s }," % ", ".join(S(p) for p in L["intro"]))
         out.append("      items = {")

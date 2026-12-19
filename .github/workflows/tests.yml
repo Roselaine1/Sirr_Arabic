@@ -33,7 +33,7 @@ jobs:
 
       - name: Install the Lua runner and luacheck
         run: |
-          pip install "lupa==2.8"
+          pip install "lupa==2.8" pillow fonttools
           sudo apt-get update -q && sudo apt-get install -y -q lua-check
 
       - name: Run the tests
@@ -42,6 +42,13 @@ jobs:
           out=$(SIRR_CORE=../Sirr python3 tests/run.py 2>&1) || { echo "$out" | tail -30; exit 1; }
           if echo "$out" | grep -vqE "^ok"; then echo "$out" | grep -vE "^ok"; exit 1; fi
           echo "$(echo "$out" | grep -cE '^ok') checks passed"
+
+      # Every page with Arabic (every lesson, letter and exercise kind, the pop quiz) on a 720p,
+      # 1080p and 4K screen with Window size at its least, 100% and most: no text leaves its box,
+      # overlaps another, is cut short or has a letter its font lacks.
+      - name: Layout check
+        working-directory: Sirr_Arabic
+        run: SIRR_CORE=../Sirr python3 tools/check_layout.py
 
       - name: luacheck
         working-directory: Sirr_Arabic

@@ -67,6 +67,31 @@ for _, lesson in ipairs(AR.lessons) do
     end
 end
 ok(#bad == 0, "every Arabic text shown is baked into the font, and keeps its real spelling for speech " .. table.concat(bad, ", "))
+-- outside the book (the minimap button's tooltip, in the game's own font) a title has no Arabic
+local plainBad = {}
+for _, lesson in ipairs(AR.lessons) do
+    if not lesson.plain or lesson.plain == "" or baked(lesson.plain) or arabicLeft(lesson.plain) then plainBad[#plainBad + 1] = lesson.id end
+end
+ok(#plainBad == 0 and AR.lesson.s8.plain == "Mīm, hāʾ, wāw, plus tāʾ marbūṭa and hamza",
+    "every lesson has a plain title for outside the book (" .. tostring(AR.lesson.s8.plain) .. ") " .. table.concat(plainBad, ", "))
+do
+    local lines, p = {}, Sirr.P()
+    local oldSet, oldAdd = GameTooltip.SetText, GameTooltip.AddLine
+    GameTooltip.SetText = function(_, t) lines[#lines + 1] = t end
+    GameTooltip.AddLine = function(_, t) lines[#lines + 1] = t end
+    local keep = p.done
+    p.done = {}
+    for _, lesson in ipairs(AR.lessons) do
+        if lesson.id == "s8" then break end
+        p.done[lesson.id] = true
+    end
+    SirrMinimapButton:GetScript("OnEnter")(SirrMinimapButton)
+    p.done = keep
+    GameTooltip.SetText, GameTooltip.AddLine = oldSet, oldAdd
+    local all = table.concat(lines, "\n")
+    ok(all:find("Next contract: Mīm, hāʾ, wāw, plus tāʾ marbūṭa and hamza", 1, true) and not baked(all) and not arabicLeft(all),
+        "the minimap tooltip names the next contract without baked words (no boxes)")
+end
 ok(A.Bare("خَنْجَر") == "خنجر" and A.Bare("الشَّمْس") == "الشمس", "vowel marks come off for comparing and spelling")
 ok(#A.Chars("خنجر") == 4, "a word splits into its letters")
 ok(ns.Key("لَأ، مِنْ غِير سُكَّر.") == ns.Key("لأ من غير سكر"), "answers compare without marks or punctuation, so no choice shows up twice")
