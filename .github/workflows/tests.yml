@@ -1,0 +1,48 @@
+name: Tests
+
+# Runs the module's offline tests on GitHub's servers after every push (nothing runs on your
+# PC). A red X next to a commit on GitHub means something broke: don't pull that one until
+# it's fixed. The tests load the core (Roselaine1/Sirr, checked out next to this repository)
+# and then this module, with the game's functions faked (the core's tests/mocks.lua).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Sirr_Arabic
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Roselaine1/Sirr
+          path: Sirr
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the Lua runner and luacheck
+        run: |
+          pip install "lupa==2.8"
+          sudo apt-get update -q && sudo apt-get install -y -q lua-check
+
+      - name: Run the tests
+        working-directory: Sirr_Arabic
+        run: |
+          out=$(SIRR_CORE=../Sirr python3 tests/run.py 2>&1) || { echo "$out" | tail -30; exit 1; }
+          if echo "$out" | grep -vqE "^ok"; then echo "$out" | grep -vE "^ok"; exit 1; fi
+          echo "$(echo "$out" | grep -cE '^ok') checks passed"
+
+      - name: luacheck
+        working-directory: Sirr_Arabic
+        run: luacheck .
