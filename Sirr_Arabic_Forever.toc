@@ -2,7 +2,7 @@
 ## Title: Sirr: Arabic
 ## Notes: Arabic for Sirr: 33 contracts that teach Egyptian Arabic to speak and the script and standard Arabic to read, the 28 letters, a tracing pad, and the game's Arabic voice. Needs Sirr.
 ## Author: Rose Laine
-## Version: 1.0.0
+## Version: 1.0.1
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## Dependencies: Sirr
 
