@@ -441,6 +441,19 @@ for _ = 1, 6 do
 end
 ok(#letterKinds == 18 and not table.concat(letterKinds, ","):find("buildL") and letterFont == 0,
     "letter cards use Arabic's letter kinds on the card (" .. table.concat(letterKinds, ",", 1, 6) .. "...)")
+-- a listening card on a flight: silent until Hear it is pressed
+M.voices = { { voiceID = 7, name = "Microsoft Naayf - Arabic (Saudi)" } }
+local heard, spokenBefore = nil, #M.spoken
+for _ = 1, 200 do
+    SirrPopQuiz:Hide(); Q.Show()
+    if Q.Current() and Q.Current().kind == "hearL" then heard = Q.Current() break end
+end
+ok(heard and #M.spoken == spokenBefore and M.Button(SirrPopQuiz, "Hear it"), "a letter to listen to appears silently, behind Hear it")
+if heard then
+    M.Button(SirrPopQuiz, "Hear it"):Click()
+    ok(#M.spoken == spokenBefore + 1 and M.spoken[#M.spoken].id == 7, "Hear it says the letter")
+end
+M.voices = {}
 ns.P().srs = keptSrs
 SirrPopQuiz:Hide()
 ok(#M.errors == 0, "pop quizzes in Arabic: no errors " .. table.concat(M.errors, " | "))
